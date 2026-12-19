@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/PTK030/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning 로고"></a>
+  <a href="https://github.com/getkenning/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning 로고"></a>
 </p>
 
 <h1 align="center">Kenning</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>웹사이트</b></a> ·
-  <a href="https://github.com/PTK030/kenning/releases"><b>다운로드</b></a> ·
+  <a href="https://github.com/getkenning/kenning/releases"><b>다운로드</b></a> ·
   <a href="docs/detection-rules.md"><b>탐지 규칙</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>변경 내역</b></a> ·
@@ -28,14 +28,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/stargazers"><img src="https://img.shields.io/github/stars/PTK030/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 스타"></a>
+  <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 스타"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="버전 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="라이선스: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Rust로 개발"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/releases"><img src="docs/images/demo.webp" alt="작동 중인 Kenning: 주소록에 있는 Binance 주소를 복사하면 배지가 이름을 알려 주고, 닮은 주소를 복사하면 모든 차이가 표시된 창이 열리며, 클릭 한 번으로 올바른 주소가 클립보드에 다시 들어갑니다" width="100%"></a>
+  <a href="https://github.com/getkenning/kenning/releases"><img src="docs/images/demo.webp" alt="작동 중인 Kenning: 주소록에 있는 Binance 주소를 복사하면 배지가 이름을 알려 주고, 닮은 주소를 복사하면 모든 차이가 표시된 창이 열리며, 클릭 한 번으로 올바른 주소가 클립보드에 다시 들어갑니다" width="100%"></a>
 </p>
 
 주소 포이즈닝(address poisoning)이 통하는 이유는 사람들이 주소의 앞뒤 몇 글자만 확인하기 때문입니다. 공격자는 여러분이 쓰는 주소와 앞뒤가 같은 주소를 만들어 아주 적은 금액을 보낸 뒤, 여러분이 거래 내역에서 잘못된 주소를 복사하기를 기다립니다. Kenning은 여러분이 사용하는 주소를 로컬 주소록에 보관합니다. 이미 아는 주소를 복사하면 작은 배지가 이름을 확인해 주고 사라집니다. 아는 주소와 닮기만 한 주소를 복사하면 두 주소를 모두 전체로 보여 주고 올바른 주소를 돌려줍니다.
@@ -86,7 +86,7 @@
 ### 데스크톱 앱 (권장)
 
 ```bash
-git clone https://github.com/PTK030/kenning
+git clone https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -105,7 +105,7 @@ npx tauri build
 ### CLI
 
 ```bash
-cargo install --git https://github.com/PTK030/kenning kenning-cli
+cargo install --git https://github.com/getkenning/kenning kenning-cli
 ```
 
 ## CLI
@@ -222,14 +222,14 @@ tests/lookalikes        public test corpus for the detection rules
 
 ## 보안
 
-Kenning은 사용자와 송금 사이에 서 있는 도구이므로, 결함 하나가 누군가의 자금 손실로 이어질 수 있습니다. 취약점은 공개 이슈로 올리지 말고 [Report a vulnerability](https://github.com/PTK030/kenning/security/advisories/new)로 신고해 주세요. 탐지를 빠져나간 닮은 주소도 취약점에 해당합니다. [SECURITY.md](SECURITY.md)에는 신고 대상 범위와 Kenning이 안전하도록 설계된 방식이 정리되어 있습니다.
+Kenning은 사용자와 송금 사이에 서 있는 도구이므로, 결함 하나가 누군가의 자금 손실로 이어질 수 있습니다. 취약점은 공개 이슈로 올리지 말고 [Report a vulnerability](https://github.com/getkenning/kenning/security/advisories/new)로 신고해 주세요. 탐지를 빠져나간 닮은 주소도 취약점에 해당합니다. [SECURITY.md](SECURITY.md)에는 신고 대상 범위와 Kenning이 안전하도록 설계된 방식이 정리되어 있습니다.
 
 ## Kenning 응원하기
 
 Kenning은 무료 오픈 소스이며 한 사람이 만들고 있습니다. 가장 도움이 되는 일은 다음과 같습니다.
 
 - **저장소에 스타를 눌러 주세요.** 더 많은 사람이 잘못된 주소를 붙여넣기 전에 Kenning을 발견할 수 있습니다.
-- **[Kenning이 놓친 닮은 주소를 신고해 주세요](https://github.com/PTK030/kenning/security/advisories/new).** 비공개로 신고해 주시면 수정한 뒤 [tests/lookalikes/](tests/lookalikes/)의 케이스로 추가합니다.
+- **[Kenning이 놓친 닮은 주소를 신고해 주세요](https://github.com/getkenning/kenning/security/advisories/new).** 비공개로 신고해 주시면 수정한 뒤 [tests/lookalikes/](tests/lookalikes/)의 케이스로 추가합니다.
 - **거래 내역에서 복사한 주소로 송금하는 팀원에게 Kenning을 소개해 주세요.**
 
 ## 라이선스

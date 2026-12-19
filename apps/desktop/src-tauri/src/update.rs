@@ -6,7 +6,7 @@
 //! `tauri.conf.json`; anything else is refused.
 //!
 //! The one request goes to `github.com` (the manifest of the latest
-//! release of PTK030/kenning); installing downloads the installer from the
+//! release of getkenning/kenning); installing downloads the installer from the
 //! same release, which GitHub serves from its own download host.
 //! It carries nothing of yours: no book, no clipboard, no identifier.
 

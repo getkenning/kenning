@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/PTK030/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning logo"></a>
+  <a href="https://github.com/getkenning/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning logo"></a>
 </p>
 
 <h1 align="center">Kenning</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>Website</b></a> ·
-  <a href="https://github.com/PTK030/kenning/releases"><b>Download</b></a> ·
+  <a href="https://github.com/getkenning/kenning/releases"><b>Download</b></a> ·
   <a href="docs/detection-rules.md"><b>Detection rules</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>Changelog</b></a> ·
@@ -28,14 +28,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/stargazers"><img src="https://img.shields.io/github/stars/PTK030/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub stars"></a>
+  <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub stars"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Version 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="License: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Built with Rust"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning at work: copy a Binance address from your book and a badge names it; copy a lookalike and a window opens with every difference marked; one click puts the correct address back on the clipboard" width="100%"></a>
+  <a href="https://github.com/getkenning/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning at work: copy a Binance address from your book and a badge names it; copy a lookalike and a window opens with every difference marked; one click puts the correct address back on the clipboard" width="100%"></a>
 </p>
 
 Address poisoning works because people check the first and last few characters of an address. Someone generates an address with the same start and end as one you use, sends you a tiny transfer, and waits for you to copy the wrong one from your history. Kenning keeps a local book of the addresses you use. When you copy an address it already knows, a small badge confirms the name and disappears. When you copy one that only resembles an address you know, it shows both in full and gives you the correct one back.
@@ -96,7 +96,7 @@ The guard reads every copy, so it is off until you turn it on (the onboarding of
 ### Desktop app (recommended)
 
 ```bash
-git clone https://github.com/PTK030/kenning
+git clone https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -115,7 +115,7 @@ This produces `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe` (per-user
 ### CLI
 
 ```bash
-cargo install --git https://github.com/PTK030/kenning kenning-cli
+cargo install --git https://github.com/getkenning/kenning kenning-cli
 ```
 
 ## CLI
@@ -233,14 +233,14 @@ Everyone taking part is expected to follow the [Code of Conduct](CODE_OF_CONDUCT
 
 ## Security
 
-Kenning stands between you and a payment, so a flaw in it can cost someone their funds. Please don't open a public issue for one: use [Report a vulnerability](https://github.com/PTK030/kenning/security/advisories/new) instead. A lookalike that gets through counts. [SECURITY.md](SECURITY.md) lists what is in scope and how Kenning is built to be safe.
+Kenning stands between you and a payment, so a flaw in it can cost someone their funds. Please don't open a public issue for one: use [Report a vulnerability](https://github.com/getkenning/kenning/security/advisories/new) instead. A lookalike that gets through counts. [SECURITY.md](SECURITY.md) lists what is in scope and how Kenning is built to be safe.
 
 ## Support Kenning
 
 Kenning is free, open source and built by one person. The most useful things you can do:
 
 - **Star the repo** so more people find it before they paste the wrong address.
-- **[Report a lookalike Kenning missed](https://github.com/PTK030/kenning/security/advisories/new)**, privately, so it can be fixed and become a case in [tests/lookalikes/](tests/lookalikes/).
+- **[Report a lookalike Kenning missed](https://github.com/getkenning/kenning/security/advisories/new)**, privately, so it can be fixed and become a case in [tests/lookalikes/](tests/lookalikes/).
 - **Show it to whoever on your team pays out to addresses copied from a history.**
 
 ## License

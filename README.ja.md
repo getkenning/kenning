@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/PTK030/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning のロゴ"></a>
+  <a href="https://github.com/getkenning/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning のロゴ"></a>
 </p>
 
 <h1 align="center">Kenning</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>ウェブサイト</b></a> ·
-  <a href="https://github.com/PTK030/kenning/releases"><b>ダウンロード</b></a> ·
+  <a href="https://github.com/getkenning/kenning/releases"><b>ダウンロード</b></a> ·
   <a href="docs/detection-rules.md"><b>検出ルール</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>変更履歴</b></a> ·
@@ -28,14 +28,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/stargazers"><img src="https://img.shields.io/github/stars/PTK030/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub のスター数"></a>
+  <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub のスター数"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="バージョン 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="ライセンス：MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Rust 製"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/releases"><img src="docs/images/demo.webp" alt="動作中の Kenning：アドレス帳にある Binance のアドレスをコピーするとバッジが名前を表示し、類似アドレスをコピーすると違いをすべてマークしたウィンドウが開き、ワンクリックで正しいアドレスがクリップボードに戻る" width="100%"></a>
+  <a href="https://github.com/getkenning/kenning/releases"><img src="docs/images/demo.webp" alt="動作中の Kenning：アドレス帳にある Binance のアドレスをコピーするとバッジが名前を表示し、類似アドレスをコピーすると違いをすべてマークしたウィンドウが開き、ワンクリックで正しいアドレスがクリップボードに戻る" width="100%"></a>
 </p>
 
 アドレスポイズニングが成立するのは、多くの人がアドレスの先頭と末尾の数文字しか確認しないからです。攻撃者は、あなたが使っているアドレスと先頭・末尾が同じアドレスを生成し、ごく少額を送金して、あなたが履歴から間違ったほうをコピーするのを待ちます。Kenning は、あなたが使うアドレスをローカルのアドレス帳に保存します。登録済みのアドレスをコピーすると、小さなバッジが名前を表示して消えます。登録済みのアドレスに似ているだけのアドレスをコピーすると、両方を全文で表示し、正しいアドレスを返します。
@@ -86,7 +86,7 @@
 ### デスクトップアプリ（推奨）
 
 ```bash
-git clone https://github.com/PTK030/kenning
+git clone https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -105,7 +105,7 @@ npx tauri build
 ### CLI
 
 ```bash
-cargo install --git https://github.com/PTK030/kenning kenning-cli
+cargo install --git https://github.com/getkenning/kenning kenning-cli
 ```
 
 ## CLI
@@ -222,14 +222,14 @@ Issue とプルリクエストを歓迎します。小さな修正を超える�
 
 ## セキュリティ
 
-Kenning はあなたと送金の間に立つツールなので、欠陥があれば誰かが資金を失うおそれがあります。脆弱性を見つけたら、公開の Issue は作成せず、[Report a vulnerability](https://github.com/PTK030/kenning/security/advisories/new) から報告してください。検出をすり抜けた類似アドレスも対象です。対象範囲と、Kenning を安全にするための設計については [SECURITY.md](SECURITY.md) にまとめています。
+Kenning はあなたと送金の間に立つツールなので、欠陥があれば誰かが資金を失うおそれがあります。脆弱性を見つけたら、公開の Issue は作成せず、[Report a vulnerability](https://github.com/getkenning/kenning/security/advisories/new) から報告してください。検出をすり抜けた類似アドレスも対象です。対象範囲と、Kenning を安全にするための設計については [SECURITY.md](SECURITY.md) にまとめています。
 
 ## Kenning を支援する
 
 Kenning は無料のオープンソースで、一人で開発しています。特に助かるのは次のことです。
 
 - **リポジトリにスターを付ける。** 間違ったアドレスを貼り付けてしまう前に、より多くの人が Kenning を見つけられるようになります。
-- **[Kenning が見逃した類似アドレスを報告する](https://github.com/PTK030/kenning/security/advisories/new)**（非公開で）。修正され、[tests/lookalikes/](tests/lookalikes/) のテストケースになります。
+- **[Kenning が見逃した類似アドレスを報告する](https://github.com/getkenning/kenning/security/advisories/new)**（非公開で）。修正され、[tests/lookalikes/](tests/lookalikes/) のテストケースになります。
 - **履歴からコピーしたアドレスに送金しているチームの担当者に、Kenning を紹介する。**
 
 ## ライセンス

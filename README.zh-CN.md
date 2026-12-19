@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/PTK030/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning 标志"></a>
+  <a href="https://github.com/getkenning/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Kenning 标志"></a>
 </p>
 
 <h1 align="center">Kenning</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>官网</b></a> ·
-  <a href="https://github.com/PTK030/kenning/releases"><b>下载</b></a> ·
+  <a href="https://github.com/getkenning/kenning/releases"><b>下载</b></a> ·
   <a href="docs/detection-rules.md"><b>检测规则</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>更新日志</b></a> ·
@@ -28,14 +28,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/stargazers"><img src="https://img.shields.io/github/stars/PTK030/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 星标"></a>
+  <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 星标"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="版本 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="许可证：MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="使用 Rust 构建"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning 实际效果：从地址簿复制一个 Binance 地址，徽标显示它的名称；复制一个仿冒地址，弹出的窗口标出每一处差异；点一下，正确的地址就回到剪贴板" width="100%"></a>
+  <a href="https://github.com/getkenning/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning 实际效果：从地址簿复制一个 Binance 地址，徽标显示它的名称；复制一个仿冒地址，弹出的窗口标出每一处差异；点一下，正确的地址就回到剪贴板" width="100%"></a>
 </p>
 
 地址投毒之所以得手，是因为人们只核对地址开头和结尾的几个字符。攻击者生成一个首尾与你常用地址相同的地址，给你转一笔极小的金额，然后等你从交易记录里复制错。Kenning 在本地维护一本地址簿，记下你常用的地址。复制到已知地址时，会弹出一个小徽标确认名称，随后自动消失。复制到一个只是看起来像已知地址的地址时，它会把两个地址完整显示出来，并把正确的那个还给你。
@@ -86,7 +86,7 @@
 ### 桌面应用（推荐）
 
 ```bash
-git clone https://github.com/PTK030/kenning
+git clone https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -105,7 +105,7 @@ npx tauri build
 ### CLI
 
 ```bash
-cargo install --git https://github.com/PTK030/kenning kenning-cli
+cargo install --git https://github.com/getkenning/kenning kenning-cli
 ```
 
 ## CLI
@@ -222,14 +222,14 @@ tests/lookalikes        public test corpus for the detection rules
 
 ## 安全
 
-Kenning 站在你和一笔付款之间，它的一个漏洞就可能让别人损失资金。发现漏洞请不要公开提 issue，请改用 [Report a vulnerability](https://github.com/PTK030/kenning/security/advisories/new) 提交。漏检的仿冒地址也算漏洞。[SECURITY.md](SECURITY.md) 列出了漏洞的范围，以及 Kenning 在安全方面的设计。
+Kenning 站在你和一笔付款之间，它的一个漏洞就可能让别人损失资金。发现漏洞请不要公开提 issue，请改用 [Report a vulnerability](https://github.com/getkenning/kenning/security/advisories/new) 提交。漏检的仿冒地址也算漏洞。[SECURITY.md](SECURITY.md) 列出了漏洞的范围，以及 Kenning 在安全方面的设计。
 
 ## 支持 Kenning
 
 Kenning 免费、开源，由一个人独立开发。你能做的最有用的事：
 
 - **给仓库点个 Star**，让更多人在粘贴错地址之前发现它。
-- **[报告 Kenning 漏掉的仿冒地址](https://github.com/PTK030/kenning/security/advisories/new)**，请私下提交，这样它才能被修复，并成为 [tests/lookalikes/](tests/lookalikes/) 中的一个用例。
+- **[报告 Kenning 漏掉的仿冒地址](https://github.com/getkenning/kenning/security/advisories/new)**，请私下提交，这样它才能被修复，并成为 [tests/lookalikes/](tests/lookalikes/) 中的一个用例。
 - **把它推荐给团队里那位从历史记录复制地址来付款的同事。**
 
 ## 许可证

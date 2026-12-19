@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/PTK030/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Logo Kenninga"></a>
+  <a href="https://github.com/getkenning/kenning"><img src="docs/images/icon.png" width="80" height="80" alt="Logo Kenninga"></a>
 </p>
 
 <h1 align="center">Kenning</h1>
@@ -19,7 +19,7 @@
 
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>Strona</b></a> ·
-  <a href="https://github.com/PTK030/kenning/releases"><b>Pobierz</b></a> ·
+  <a href="https://github.com/getkenning/kenning/releases"><b>Pobierz</b></a> ·
   <a href="docs/detection-rules.md"><b>Reguły wykrywania</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>Lista zmian</b></a> ·
@@ -28,14 +28,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/stargazers"><img src="https://img.shields.io/github/stars/PTK030/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="Gwiazdki na GitHubie"></a>
+  <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="Gwiazdki na GitHubie"></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Wersja 0.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Licencja: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Napisany w Ruście"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/PTK030/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning w akcji: kopiujesz adres Binance ze swojej książki, a badge pokazuje jego nazwę; kopiujesz sobowtóra, a otwiera się okno z zaznaczoną każdą różnicą; jedno kliknięcie przywraca do schowka właściwy adres" width="100%"></a>
+  <a href="https://github.com/getkenning/kenning/releases"><img src="docs/images/demo.webp" alt="Kenning w akcji: kopiujesz adres Binance ze swojej książki, a badge pokazuje jego nazwę; kopiujesz sobowtóra, a otwiera się okno z zaznaczoną każdą różnicą; jedno kliknięcie przywraca do schowka właściwy adres" width="100%"></a>
 </p>
 
 Zatruwanie adresów (address poisoning) działa, bo ludzie sprawdzają tylko kilka pierwszych i ostatnich znaków adresu. Ktoś generuje adres o takim samym początku i końcu jak ten, którego używasz, wysyła ci drobny przelew i czeka, aż skopiujesz z historii niewłaściwy. Kenning prowadzi lokalną książkę adresów, których używasz. Gdy kopiujesz adres, który już zna, mały badge potwierdza jego nazwę i znika. Gdy kopiujesz taki, który tylko przypomina znany ci adres, Kenning pokazuje oba w całości i oddaje ci właściwy.
@@ -86,7 +86,7 @@ Wszystko powyżej dzieje się na twoim komputerze. Nic nie jest nigdzie wysyłan
 ### Aplikacja desktopowa (zalecana)
 
 ```bash
-git clone https://github.com/PTK030/kenning
+git clone https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -105,7 +105,7 @@ Powstają `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe` (instalacja d
 ### CLI
 
 ```bash
-cargo install --git https://github.com/PTK030/kenning kenning-cli
+cargo install --git https://github.com/getkenning/kenning kenning-cli
 ```
 
 ## CLI
@@ -222,14 +222,14 @@ Każdy, kto bierze udział w projekcie, powinien przestrzegać [Kodeksu postępo
 
 ## Bezpieczeństwo
 
-Kenning stoi między tobą a płatnością, więc luka w nim może kogoś kosztować utratę środków. Nie zgłaszaj jej w publicznym issue: użyj zamiast tego [Report a vulnerability](https://github.com/PTK030/kenning/security/advisories/new). Sobowtór, który się prześlizgnie, też się liczy. [SECURITY.md](SECURITY.md) opisuje, co obejmuje zakres zgłoszeń i jak Kenning jest zbudowany, żeby był bezpieczny.
+Kenning stoi między tobą a płatnością, więc luka w nim może kogoś kosztować utratę środków. Nie zgłaszaj jej w publicznym issue: użyj zamiast tego [Report a vulnerability](https://github.com/getkenning/kenning/security/advisories/new). Sobowtór, który się prześlizgnie, też się liczy. [SECURITY.md](SECURITY.md) opisuje, co obejmuje zakres zgłoszeń i jak Kenning jest zbudowany, żeby był bezpieczny.
 
 ## Wesprzyj Kenninga
 
 Kenning jest darmowy, ma otwarty kod i tworzy go jedna osoba. Najbardziej pomożesz, jeśli:
 
 - **Dasz repozytorium gwiazdkę**, żeby więcej osób trafiło na nie, zanim wklei zły adres.
-- **[Zgłosisz sobowtóra, którego Kenning nie wyłapał](https://github.com/PTK030/kenning/security/advisories/new)**, poufnie, żeby można było to naprawić i dodać nowy przypadek do [tests/lookalikes/](tests/lookalikes/).
+- **[Zgłosisz sobowtóra, którego Kenning nie wyłapał](https://github.com/getkenning/kenning/security/advisories/new)**, poufnie, żeby można było to naprawić i dodać nowy przypadek do [tests/lookalikes/](tests/lookalikes/).
 - **Pokażesz go osobie w zespole, która robi wypłaty na adresy kopiowane z historii.**
 
 ## Licencja

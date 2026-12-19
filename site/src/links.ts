@@ -1,4 +1,4 @@
-export const REPO = "https://github.com/PTK030/kenning";
+export const REPO = "https://github.com/getkenning/kenning";
 export const RELEASES = `${REPO}/releases`;
 export const RULES = `${REPO}/blob/main/docs/detection-rules.md`;
 export const INSTALL_CLI = `cargo install --git ${REPO} kenning-cli`;

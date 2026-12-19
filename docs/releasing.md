@@ -54,11 +54,15 @@ The release workflow signs with them; nothing else can read them.
    - builds the NSIS installer and the MSI, signs them for the updater and
      writes `latest.json` (pointing at the NSIS installer);
    - adds `SHA256SUMS.txt`, and build provenance once the repository is
-     public (`gh attestation verify <file> -R PTK030/kenning`);
+     public (`gh attestation verify <file> -R getkenning/kenning`);
    - leaves all of it in a **draft** release.
 5. Read the draft over, try its installer, and publish it. The app looks for
-   `https://github.com/PTK030/kenning/releases/latest/download/latest.json`,
+   `https://github.com/getkenning/kenning/releases/latest/download/latest.json`,
    so only a published release that is not a pre-release reaches anyone.
+   Version 0.1.0 still asks `github.com/PTK030/kenning`, where the
+   repository lived before it moved; GitHub redirects that address for as
+   long as no repository named `PTK030/kenning` exists again, so never
+   create one.
 
 A release can be built again from an existing tag with **Run workflow** on
 the Release workflow.
