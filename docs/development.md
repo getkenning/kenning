@@ -10,11 +10,10 @@ that are easy to get wrong.
 | `crates/kenning-engine` | Recognition: addresses, lookalike rules, secrets. No state, no files, no network: the part other programs embed. |
 | `crates/kenning-core` | What Kenning remembers, on top of the engine: books, labels, history, journal, settings. No network code, ever (`deny.toml` enforces it, for the engine too). |
 | `crates/kenning-net` | On-chain lookups. Every host it may ask is listed here and shown to the user. |
-| `crates/kenning-labels` | The public labels built into the app. |
 | `crates/kenning-cli` | `ken`, the command line. |
 | `apps/desktop/src-tauri` | The Windows tray app: clipboard, guard, windows, tray, updates. |
 | `apps/desktop/ui` | Its four pages (`index`, `badge`, `lookalike`, `details`), TypeScript without a framework. |
-| `site` | The landing page. |
+| `spec` | The detection rules and the lookalike corpus: [getkenning/spec](https://github.com/getkenning/spec) as a submodule (`git submodule update --init`). |
 | `docs` | Rules, decisions and how-tos, this file among them. |
 
 ## Running
@@ -57,11 +56,10 @@ cargo test --workspace --all-targets
 cargo test --workspace --doc
 cargo deny --manifest-path crates/kenning-core/Cargo.toml check
 cd apps/desktop && npm run build && node scripts/check-contrast.mjs
-cd site && npm run build
 ```
 
 `cargo test --workspace` needs Windows; elsewhere, test the portable crates:
-`cargo test -p kenning-engine -p kenning-core -p kenning-net -p kenning-labels -p kenning-cli`.
+`cargo test -p kenning-engine -p kenning-core -p kenning-net -p kenning-cli`.
 
 ## Things that are easy to get wrong
 

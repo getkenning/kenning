@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>Website</b></a> ·
   <a href="https://github.com/getkenning/kenning/releases"><b>Download</b></a> ·
-  <a href="docs/detection-rules.md"><b>Detection rules</b></a> ·
+  <a href="https://github.com/getkenning/spec/blob/main/detection-rules.md"><b>Detection rules</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>Changelog</b></a> ·
   <a href="CONTRIBUTING.md"><b>Contributing</b></a> ·
@@ -46,7 +46,7 @@ Address poisoning works because people check the first and last few characters o
 - **One click to fix:** "Copy the correct address" puts yours back on the clipboard; "This is my address" remembers a new one for good.
 - **Quiet by design:** known addresses get a badge for a few seconds, with a soft sound you can turn off. Nothing takes focus from what you are doing.
 - **Four chains:** EVM with EIP-55 checksums, Solana, Bitcoin (legacy, segwit, taproot) and Tron.
-- **Public labels with sources:** routers, stablecoins and exchanges are recognised out of the box, each with a link to where the label came from.
+- **[Public labels with sources](https://github.com/getkenning/labels):** routers, stablecoins and exchanges are recognised out of the box, each with a link to where the label came from.
 - **Team books and a journal:** point Kenning at a read-only book in your team's repo, and keep a local record of every check for audits.
 - **Local-first:** no account, no telemetry, no servers. The recognition engine has no network code at all; on-chain lookups are optional and off by default.
 
@@ -54,7 +54,7 @@ Address poisoning works because people check the first and last few characters o
   <img src="docs/images/app.png" alt="The Kenning address book with named exchanges, safes and wallets, and the lookalike window over it with every differing character marked" width="100%">
 </p>
 
-**[Read how lookalikes are detected](docs/detection-rules.md)**: the rules are public, and so are the test cases in [tests/lookalikes/](tests/lookalikes/).
+**[Read how lookalikes are detected](https://github.com/getkenning/spec/blob/main/detection-rules.md)**: the rules are public, and so are the test cases in [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus).
 
 ## Why I'm building Kenning
 
@@ -96,7 +96,7 @@ The guard reads every copy, so it is off until you turn it on (the onboarding of
 ### Desktop app (recommended)
 
 ```bash
-git clone https://github.com/getkenning/kenning
+git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -215,12 +215,11 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
-crates/kenning-labels   built-in public labels, each with a source
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
-tests/lookalikes        public test corpus for the detection rules
+spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
 
-Changes to the detection rules go together with [docs/detection-rules.md](docs/detection-rules.md) and new cases in [tests/lookalikes/](tests/lookalikes/). The desktop shell decision and its measurements are in [docs/desktop-gate.md](docs/desktop-gate.md). [docs/development.md](docs/development.md) covers the layout, the development data directory and the pitfalls.
+Changes to the detection rules go together with [spec/detection-rules.md](https://github.com/getkenning/spec/blob/main/detection-rules.md) and new cases in [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus). The desktop shell decision and its measurements are in [docs/desktop-gate.md](docs/desktop-gate.md). [docs/development.md](docs/development.md) covers the layout, the development data directory and the pitfalls.
 
 ## Contributing
 
@@ -241,7 +240,7 @@ Kenning stands between you and a payment, so a flaw in it can cost someone their
 Kenning is free, open source and built by one person. The most useful things you can do:
 
 - **Star the repo** so more people find it before they paste the wrong address.
-- **[Report a lookalike Kenning missed](https://github.com/getkenning/kenning/security/advisories/new)**, privately, so it can be fixed and become a case in [tests/lookalikes/](tests/lookalikes/).
+- **[Report a lookalike Kenning missed](https://github.com/getkenning/kenning/security/advisories/new)**, privately, so it can be fixed and become a case in [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus).
 - **Show it to whoever on your team pays out to addresses copied from a history.**
 
 ## License

@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>ウェブサイト</b></a> ·
   <a href="https://github.com/getkenning/kenning/releases"><b>ダウンロード</b></a> ·
-  <a href="docs/detection-rules.md"><b>検出ルール</b></a> ·
+  <a href="https://github.com/getkenning/spec/blob/main/detection-rules.md"><b>検出ルール</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>変更履歴</b></a> ·
   <a href="CONTRIBUTING.md"><b>コントリビュート</b></a> ·
@@ -46,7 +46,7 @@
 - **ワンクリックで修正：** 「Copy the correct address」で自分のアドレスをクリップボードに戻し、「This is my address」で新しいアドレスを恒久的に登録します。
 - **控えめな設計：** 登録済みのアドレスには数秒間バッジが表示され、オフにできる控えめな通知音が鳴ります。作業中のウィンドウからフォーカスを奪うことはありません。
 - **4 つのチェーン：** EIP-55 チェックサム対応の EVM、Solana、Bitcoin（legacy、segwit、taproot）、Tron。
-- **出典付きの公開ラベル：** ルーター、ステーブルコイン、取引所は最初から認識され、それぞれにラベルの出典へのリンクが付いています。
+- **[出典付きの公開ラベル](https://github.com/getkenning/labels)：** ルーター、ステーブルコイン、取引所は最初から認識され、それぞれにラベルの出典へのリンクが付いています。
 - **チーム用アドレス帳とジャーナル：** チームのリポジトリにある読み取り専用のアドレス帳を Kenning に読み込ませ、監査用にすべての確認をローカルに記録できます。
 - **ローカルファースト：** アカウント不要、テレメトリなし、サーバーなし。認識エンジンにはネットワーク関連のコードが一切ありません。オンチェーン照会はオプションで、初期設定ではオフです。
 
@@ -54,7 +54,7 @@
   <img src="docs/images/app.png" alt="名前付きの取引所、Safe、ウォレットが並ぶ Kenning のアドレス帳と、その上に重なった、異なる文字をすべてマークした類似アドレスのウィンドウ" width="100%">
 </p>
 
-**[類似アドレスの検出方法を読む](docs/detection-rules.md)**：ルールは公開されており、[tests/lookalikes/](tests/lookalikes/) のテストケースも公開しています。
+**[類似アドレスの検出方法を読む](https://github.com/getkenning/spec/blob/main/detection-rules.md)**：ルールは公開されており、[spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) のテストケースも公開しています。
 
 ## Kenning を作っている理由
 
@@ -86,7 +86,7 @@
 ### デスクトップアプリ（推奨）
 
 ```bash
-git clone https://github.com/getkenning/kenning
+git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -204,12 +204,11 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
-crates/kenning-labels   built-in public labels, each with a source
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
-tests/lookalikes        public test corpus for the detection rules
+spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
 
-検出ルールを変更するときは、[docs/detection-rules.md](docs/detection-rules.md) の更新と、[tests/lookalikes/](tests/lookalikes/) への新しいケースの追加をあわせて行ってください。デスクトップのシェルを選んだ経緯と計測結果は [docs/desktop-gate.md](docs/desktop-gate.md) にあります。[docs/development.md](docs/development.md) では、ディレクトリ構成、開発用のデータディレクトリ、つまずきやすい点を説明しています。
+検出ルールを変更するときは、[spec/detection-rules.md](https://github.com/getkenning/spec/blob/main/detection-rules.md) の更新と、[spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) への新しいケースの追加をあわせて行ってください。デスクトップのシェルを選んだ経緯と計測結果は [docs/desktop-gate.md](docs/desktop-gate.md) にあります。[docs/development.md](docs/development.md) では、ディレクトリ構成、開発用のデータディレクトリ、つまずきやすい点を説明しています。
 
 ## コントリビュート
 
@@ -230,7 +229,7 @@ Kenning はあなたと送金の間に立つツールなので、欠陥があれ
 Kenning は無料のオープンソースで、一人で開発しています。特に助かるのは次のことです。
 
 - **リポジトリにスターを付ける。** 間違ったアドレスを貼り付けてしまう前に、より多くの人が Kenning を見つけられるようになります。
-- **[Kenning が見逃した類似アドレスを報告する](https://github.com/getkenning/kenning/security/advisories/new)**（非公開で）。修正され、[tests/lookalikes/](tests/lookalikes/) のテストケースになります。
+- **[Kenning が見逃した類似アドレスを報告する](https://github.com/getkenning/kenning/security/advisories/new)**（非公開で）。修正され、[spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) のテストケースになります。
 - **履歴からコピーしたアドレスに送金しているチームの担当者に、Kenning を紹介する。**
 
 ## ライセンス

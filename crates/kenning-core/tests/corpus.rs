@@ -1,4 +1,5 @@
-//! Runs every case in `tests/lookalikes/*.toml` at the repository root.
+//! Runs every case in the spec's corpus (`spec/corpus/*.toml`, the
+//! getkenning/spec submodule).
 
 use std::path::PathBuf;
 
@@ -33,7 +34,7 @@ struct BookEntry {
 }
 
 fn corpus_dir() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../tests/lookalikes")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../spec/corpus")
 }
 
 #[test]
@@ -43,7 +44,10 @@ fn lookalike_corpus() {
     let mut failures = Vec::new();
     let mut count = 0;
 
-    for file in std::fs::read_dir(corpus_dir()).unwrap() {
+    let dir = std::fs::read_dir(corpus_dir()).unwrap_or_else(|e| {
+        panic!("spec/corpus: {e}. The corpus is the spec submodule: git submodule update --init")
+    });
+    for file in dir {
         let path = file.unwrap().path();
         if path.extension().is_none_or(|e| e != "toml") {
             continue;

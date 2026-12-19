@@ -2439,6 +2439,7 @@ dependencies = [
 [[package]]
 name = "kenning-labels"
 version = "0.1.0"
+source = "git+https://github.com/getkenning/labels?tag=v0.1.0#bdff1752f20aa9ebfd2d5b03c697ba887f981ca0"
 
 [[package]]
 name = "kenning-net"

@@ -17,8 +17,8 @@ Closes #
 
 ### Checked
 
-- [ ] `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`
-- [ ] `npm run build` in `apps/desktop` (and `site`, if touched)
+- [ ] `npm run check` (clippy, tests, the desktop UI build, contrast)
+- [ ] For a rule change: the cases in [getkenning/spec](https://github.com/getkenning/spec), and the submodule bumped
 - [ ] Tried in the app (screenshots below for anything visible)
 - [ ] `CHANGELOG.md` updated, if users will notice
 

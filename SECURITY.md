@@ -15,7 +15,7 @@ details are made public, and you are credited unless you prefer not to be.
 ## In scope
 
 - A lookalike address that Kenning recognises as yours, or does not warn
-  about when the rules say it should (`docs/detection-rules.md`).
+  about when the rules say it should ([detection rules](https://github.com/getkenning/spec/blob/main/detection-rules.md)).
 - A way to change what the warning window, the badge or the details window
   show, or to act on a warning without the user (keys, focus, clicks).
 - The clipboard guard missing a swap it is built to catch, or Kenning

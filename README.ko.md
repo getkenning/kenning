@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>웹사이트</b></a> ·
   <a href="https://github.com/getkenning/kenning/releases"><b>다운로드</b></a> ·
-  <a href="docs/detection-rules.md"><b>탐지 규칙</b></a> ·
+  <a href="https://github.com/getkenning/spec/blob/main/detection-rules.md"><b>탐지 규칙</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>변경 내역</b></a> ·
   <a href="CONTRIBUTING.md"><b>기여하기</b></a> ·
@@ -46,7 +46,7 @@
 - **클릭 한 번으로 해결:** "Copy the correct address"를 누르면 내 주소가 클립보드에 다시 들어가고, "This is my address"를 누르면 새 주소를 계속 기억합니다.
 - **조용한 설계:** 아는 주소에는 몇 초 동안 배지가 뜨고, 끌 수 있는 부드러운 알림음이 납니다. 하던 작업에서 포커스를 빼앗지 않습니다.
 - **네 가지 체인:** EIP-55 체크섬을 지원하는 EVM, Solana, Bitcoin(legacy, segwit, taproot), Tron.
-- **출처가 있는 공개 라벨:** 라우터, 스테이블코인, 거래소를 기본으로 인식하며, 라벨마다 출처 링크가 붙어 있습니다.
+- **[출처가 있는 공개 라벨](https://github.com/getkenning/labels):** 라우터, 스테이블코인, 거래소를 기본으로 인식하며, 라벨마다 출처 링크가 붙어 있습니다.
 - **팀 주소록과 저널:** 팀 저장소에 있는 읽기 전용 주소록을 Kenning에 연결하고, 감사용으로 모든 확인 기록을 로컬에 남길 수 있습니다.
 - **로컬 우선:** 계정도, 텔레메트리도, 서버도 없습니다. 인식 엔진에는 네트워크 코드가 전혀 없으며, 온체인 조회는 선택 사항이고 기본적으로 꺼져 있습니다.
 
@@ -54,7 +54,7 @@
   <img src="docs/images/app.png" alt="이름이 붙은 거래소, Safe, 지갑이 담긴 Kenning 주소록과 그 위에 열린 닮은 주소 창. 서로 다른 글자가 모두 표시되어 있습니다" width="100%">
 </p>
 
-**[닮은 주소를 탐지하는 방법 읽어 보기](docs/detection-rules.md)**: 규칙은 공개되어 있으며, [tests/lookalikes/](tests/lookalikes/)의 테스트 케이스도 마찬가지입니다.
+**[닮은 주소를 탐지하는 방법 읽어 보기](https://github.com/getkenning/spec/blob/main/detection-rules.md)**: 규칙은 공개되어 있으며, [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus)의 테스트 케이스도 마찬가지입니다.
 
 ## Kenning을 만드는 이유
 
@@ -86,7 +86,7 @@
 ### 데스크톱 앱 (권장)
 
 ```bash
-git clone https://github.com/getkenning/kenning
+git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -204,12 +204,11 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
-crates/kenning-labels   built-in public labels, each with a source
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
-tests/lookalikes        public test corpus for the detection rules
+spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
 
-탐지 규칙을 바꿀 때는 [docs/detection-rules.md](docs/detection-rules.md)와 [tests/lookalikes/](tests/lookalikes/)의 새 케이스도 함께 수정합니다. 데스크톱 셸을 결정한 과정과 측정 결과는 [docs/desktop-gate.md](docs/desktop-gate.md)에 있습니다. [docs/development.md](docs/development.md)는 프로젝트 구조, 개발용 데이터 디렉터리, 주의할 점을 다룹니다.
+탐지 규칙을 바꿀 때는 [spec/detection-rules.md](https://github.com/getkenning/spec/blob/main/detection-rules.md)와 [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus)의 새 케이스도 함께 수정합니다. 데스크톱 셸을 결정한 과정과 측정 결과는 [docs/desktop-gate.md](docs/desktop-gate.md)에 있습니다. [docs/development.md](docs/development.md)는 프로젝트 구조, 개발용 데이터 디렉터리, 주의할 점을 다룹니다.
 
 ## 기여하기
 
@@ -230,7 +229,7 @@ Kenning은 사용자와 송금 사이에 서 있는 도구이므로, 결함 하�
 Kenning은 무료 오픈 소스이며 한 사람이 만들고 있습니다. 가장 도움이 되는 일은 다음과 같습니다.
 
 - **저장소에 스타를 눌러 주세요.** 더 많은 사람이 잘못된 주소를 붙여넣기 전에 Kenning을 발견할 수 있습니다.
-- **[Kenning이 놓친 닮은 주소를 신고해 주세요](https://github.com/getkenning/kenning/security/advisories/new).** 비공개로 신고해 주시면 수정한 뒤 [tests/lookalikes/](tests/lookalikes/)의 케이스로 추가합니다.
+- **[Kenning이 놓친 닮은 주소를 신고해 주세요](https://github.com/getkenning/kenning/security/advisories/new).** 비공개로 신고해 주시면 수정한 뒤 [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus)의 케이스로 추가합니다.
 - **거래 내역에서 복사한 주소로 송금하는 팀원에게 Kenning을 소개해 주세요.**
 
 ## 라이선스

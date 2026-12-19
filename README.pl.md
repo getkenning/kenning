@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>Strona</b></a> ·
   <a href="https://github.com/getkenning/kenning/releases"><b>Pobierz</b></a> ·
-  <a href="docs/detection-rules.md"><b>Reguły wykrywania</b></a> ·
+  <a href="https://github.com/getkenning/spec/blob/main/detection-rules.md"><b>Reguły wykrywania</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>Lista zmian</b></a> ·
   <a href="CONTRIBUTING.md"><b>Współtworzenie</b></a> ·
@@ -46,7 +46,7 @@ Zatruwanie adresów (address poisoning) działa, bo ludzie sprawdzają tylko kil
 - **Poprawka jednym kliknięciem:** "Copy the correct address" wkłada twój adres z powrotem do schowka; "This is my address" na stałe zapamiętuje nowy.
 - **Cichy z założenia:** znane adresy dostają badge na kilka sekund, z cichym dźwiękiem, który możesz wyłączyć. Nic nie odciąga cię od tego, czym się zajmujesz.
 - **Cztery łańcuchy:** EVM z sumami kontrolnymi EIP-55, Solana, Bitcoin (legacy, segwit, taproot) i Tron.
-- **Publiczne etykiety ze źródłami:** routery, stablecoiny i giełdy są rozpoznawane od razu, a każda etykieta ma link do swojego źródła.
+- **[Publiczne etykiety ze źródłami](https://github.com/getkenning/labels):** routery, stablecoiny i giełdy są rozpoznawane od razu, a każda etykieta ma link do swojego źródła.
 - **Książki zespołowe i dziennik:** wskaż Kenningowi książkę tylko do odczytu w repozytorium zespołu i prowadź lokalny zapis każdego sprawdzenia na potrzeby audytów.
 - **Przede wszystkim lokalnie:** bez konta, bez telemetrii, bez serwerów. Silnik rozpoznawania nie ma żadnego kodu sieciowego; zapytania on-chain są opcjonalne i domyślnie wyłączone.
 
@@ -54,7 +54,7 @@ Zatruwanie adresów (address poisoning) działa, bo ludzie sprawdzają tylko kil
   <img src="docs/images/app.png" alt="Książka adresowa Kenninga z nazwanymi giełdami, sejfami i portfelami, a nad nią okno sobowtóra z zaznaczonym każdym różniącym się znakiem" width="100%">
 </p>
 
-**[Zobacz, jak wykrywane są sobowtóry](docs/detection-rules.md)**: reguły są publiczne, podobnie jak przypadki testowe w [tests/lookalikes/](tests/lookalikes/).
+**[Zobacz, jak wykrywane są sobowtóry](https://github.com/getkenning/spec/blob/main/detection-rules.md)**: reguły są publiczne, podobnie jak przypadki testowe w [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus).
 
 ## Dlaczego buduję Kenninga
 
@@ -86,7 +86,7 @@ Wszystko powyżej dzieje się na twoim komputerze. Nic nie jest nigdzie wysyłan
 ### Aplikacja desktopowa (zalecana)
 
 ```bash
-git clone https://github.com/getkenning/kenning
+git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -204,12 +204,11 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
-crates/kenning-labels   built-in public labels, each with a source
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
-tests/lookalikes        public test corpus for the detection rules
+spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
 
-Zmiany w regułach wykrywania idą w parze ze zmianami w [docs/detection-rules.md](docs/detection-rules.md) i nowymi przypadkami w [tests/lookalikes/](tests/lookalikes/). Decyzję w sprawie powłoki aplikacji desktopowej i jej pomiary opisuje [docs/desktop-gate.md](docs/desktop-gate.md). [docs/development.md](docs/development.md) omawia strukturę projektu, katalog danych deweloperskich i typowe pułapki.
+Zmiany w regułach wykrywania idą w parze ze zmianami w [spec/detection-rules.md](https://github.com/getkenning/spec/blob/main/detection-rules.md) i nowymi przypadkami w [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus). Decyzję w sprawie powłoki aplikacji desktopowej i jej pomiary opisuje [docs/desktop-gate.md](docs/desktop-gate.md). [docs/development.md](docs/development.md) omawia strukturę projektu, katalog danych deweloperskich i typowe pułapki.
 
 ## Współtworzenie
 
@@ -230,7 +229,7 @@ Kenning stoi między tobą a płatnością, więc luka w nim może kogoś koszto
 Kenning jest darmowy, ma otwarty kod i tworzy go jedna osoba. Najbardziej pomożesz, jeśli:
 
 - **Dasz repozytorium gwiazdkę**, żeby więcej osób trafiło na nie, zanim wklei zły adres.
-- **[Zgłosisz sobowtóra, którego Kenning nie wyłapał](https://github.com/getkenning/kenning/security/advisories/new)**, poufnie, żeby można było to naprawić i dodać nowy przypadek do [tests/lookalikes/](tests/lookalikes/).
+- **[Zgłosisz sobowtóra, którego Kenning nie wyłapał](https://github.com/getkenning/kenning/security/advisories/new)**, poufnie, żeby można było to naprawić i dodać nowy przypadek do [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus).
 - **Pokażesz go osobie w zespole, która robi wypłaty na adresy kopiowane z historii.**
 
 ## Licencja

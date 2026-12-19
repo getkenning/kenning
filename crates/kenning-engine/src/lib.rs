@@ -3,8 +3,8 @@
 //! The part of Kenning that a wallet or any other program can embed. It
 //! keeps no state and touches neither files nor the network: the caller
 //! brings the addresses it already knows, and the engine says whether a new
-//! one is a lookalike of any of them. The rules are in
-//! `docs/detection-rules.md`.
+//! one is a lookalike of any of them. The rules, and the cases every
+//! implementation has to pass, are in <https://github.com/getkenning/spec>.
 //!
 //! * [`chain`]: parse and validate addresses (EVM, Solana, Bitcoin, Tron).
 //! * [`extract`]: every address in a piece of text.

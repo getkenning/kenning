@@ -11,14 +11,22 @@ first, so we can agree on the approach before you spend time on it.
   network crates build anywhere.
 
 ```bash
+git clone --recurse-submodules https://github.com/getkenning/kenning
 npm install                        # at the root: the git hooks (lefthook)
 npm ci --prefix apps/desktop
-npm ci --prefix site
 
 npm run dev                        # the desktop app, reloading as you edit
-npm run dev:site                   # the landing page
 cargo run -p kenning-cli -- --help # the CLI
 ```
+
+Already cloned without `--recurse-submodules`? `git submodule update --init`
+brings in `spec/`, the corpus the tests run.
+
+Some parts live in repositories of their own:
+[getkenning/spec](https://github.com/getkenning/spec) (the detection rules
+and the corpus), [getkenning/labels](https://github.com/getkenning/labels)
+(the public labels) and [getkenning/website](https://github.com/getkenning/website)
+(the landing page).
 
 [docs/development.md](docs/development.md) explains the layout, the
 development data directory and the pitfalls.

@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://getkenning.vercel.app"><b>官网</b></a> ·
   <a href="https://github.com/getkenning/kenning/releases"><b>下载</b></a> ·
-  <a href="docs/detection-rules.md"><b>检测规则</b></a> ·
+  <a href="https://github.com/getkenning/spec/blob/main/detection-rules.md"><b>检测规则</b></a> ·
   <a href="#cli-1"><b>CLI</b></a> ·
   <a href="CHANGELOG.md"><b>更新日志</b></a> ·
   <a href="CONTRIBUTING.md"><b>参与贡献</b></a> ·
@@ -46,7 +46,7 @@
 - **一键纠正**：“Copy the correct address” 会把你的地址放回剪贴板；“This is my address” 会永久记住一个新地址。
 - **安静不打扰**：已知地址只显示几秒钟的徽标，并伴有一声轻柔的提示音（可关闭）。不会抢走你当前操作的焦点。
 - **支持四条链**：EVM（含 EIP-55 校验和）、Solana、Bitcoin（legacy、segwit、taproot）和 Tron。
-- **公开标签，注明来源**：开箱即可识别路由合约、稳定币和交易所，每个标签都附有来源链接。
+- **[公开标签，注明来源](https://github.com/getkenning/labels)**：开箱即可识别路由合约、稳定币和交易所，每个标签都附有来源链接。
 - **团队地址簿与日志**：让 Kenning 读取团队仓库中的一份只读地址簿，并在本地记录每一次核验，便于审计。
 - **本地优先**：无需账号，没有遥测，没有服务器。识别引擎完全不含网络代码；链上查询是可选功能，默认关闭。
 
@@ -54,7 +54,7 @@
   <img src="docs/images/app.png" alt="Kenning 地址簿，列有已命名的交易所、Safe 多签和钱包；上方是仿冒地址窗口，每个不同的字符都已标出" width="100%">
 </p>
 
-**[了解仿冒地址的检测方式](docs/detection-rules.md)**：规则是公开的，[tests/lookalikes/](tests/lookalikes/) 中的测试用例也是。
+**[了解仿冒地址的检测方式](https://github.com/getkenning/spec/blob/main/detection-rules.md)**：规则是公开的，[spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) 中的测试用例也是。
 
 ## 我为什么要做 Kenning
 
@@ -86,7 +86,7 @@
 ### 桌面应用（推荐）
 
 ```bash
-git clone https://github.com/getkenning/kenning
+git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
 npm install
 npx tauri dev
@@ -204,12 +204,11 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
-crates/kenning-labels   built-in public labels, each with a source
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
-tests/lookalikes        public test corpus for the detection rules
+spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
 
-修改检测规则时，要同步更新 [docs/detection-rules.md](docs/detection-rules.md)，并在 [tests/lookalikes/](tests/lookalikes/) 中添加新用例。桌面外壳的选型决策及测量数据见 [docs/desktop-gate.md](docs/desktop-gate.md)。[docs/development.md](docs/development.md) 介绍了项目结构、开发用的数据目录以及常见的坑。
+修改检测规则时，要同步更新 [spec/detection-rules.md](https://github.com/getkenning/spec/blob/main/detection-rules.md)，并在 [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) 中添加新用例。桌面外壳的选型决策及测量数据见 [docs/desktop-gate.md](docs/desktop-gate.md)。[docs/development.md](docs/development.md) 介绍了项目结构、开发用的数据目录以及常见的坑。
 
 ## 参与贡献
 
@@ -230,7 +229,7 @@ Kenning 站在你和一笔付款之间，它的一个漏洞就可能让别人损
 Kenning 免费、开源，由一个人独立开发。你能做的最有用的事：
 
 - **给仓库点个 Star**，让更多人在粘贴错地址之前发现它。
-- **[报告 Kenning 漏掉的仿冒地址](https://github.com/getkenning/kenning/security/advisories/new)**，请私下提交，这样它才能被修复，并成为 [tests/lookalikes/](tests/lookalikes/) 中的一个用例。
+- **[报告 Kenning 漏掉的仿冒地址](https://github.com/getkenning/kenning/security/advisories/new)**，请私下提交，这样它才能被修复，并成为 [spec/corpus/](https://github.com/getkenning/spec/tree/main/corpus) 中的一个用例。
 - **把它推荐给团队里那位从历史记录复制地址来付款的同事。**
 
 ## 许可证

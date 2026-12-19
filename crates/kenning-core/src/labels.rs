@@ -1,4 +1,5 @@
-//! Public labels shipped with Kenning (see the `kenning-labels` crate).
+//! Public labels shipped with Kenning (the `kenning-labels` crate, from
+//! <https://github.com/getkenning/labels>).
 
 use serde::{Deserialize, Serialize};
 

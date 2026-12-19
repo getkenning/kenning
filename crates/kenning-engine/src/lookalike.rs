@@ -7,7 +7,8 @@
 //!
 //! Comparison runs on the address body (after the fixed prefix such as `0x`)
 //! and ignores letter case, since a human scanning `7xKX` and `7xkx` will not
-//! notice the difference either. The full rules are in `docs/detection-rules.md`.
+//! notice the difference either. The full rules are in the spec
+//! (<https://github.com/getkenning/spec>, `spec/` in this repository).
 
 use serde::{Deserialize, Serialize};
 

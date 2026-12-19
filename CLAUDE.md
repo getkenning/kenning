@@ -15,7 +15,7 @@ lookalikes and clipboard swaps.
 | [docs/development.md](docs/development.md) | Layout, running, checks, the things that are easy to get wrong |
 | [docs/design.md](docs/design.md) | Colour, type, motion and layout rules. Read before any UI change |
 | [docs/qa.md](docs/qa.md) | The evidence a change needs, the screenshot harness. Read before calling UI work done |
-| [docs/detection-rules.md](docs/detection-rules.md) | What counts as a lookalike |
+| [spec/detection-rules.md](spec/detection-rules.md) | What counts as a lookalike (the getkenning/spec submodule; `git submodule update --init` if empty) |
 | [docs/manual-test.md](docs/manual-test.md) | What only the real app shows: clipboard, focus, tray |
 | [docs/releasing.md](docs/releasing.md) | Cutting a release |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Commits, the rules that keep Kenning trustworthy |

@@ -42,19 +42,17 @@ updates:
       desktop:
         update-types: [minor, patch]
 
-  - package-ecosystem: npm
-    directory: /site
+  # The spec submodule (getkenning/spec): a pull request when the rules or
+  # the corpus change, so the corpus test runs against them.
+  - package-ecosystem: gitsubmodule
+    directory: /
     schedule:
       interval: weekly
       day: monday
     commit-message:
-      prefix: chore
+      prefix: test
       include: scope
-    labels: [dependencies, site]
-    open-pull-requests-limit: 5
-    groups:
-      site:
-        update-types: [minor, patch]
+    labels: [dependencies]
 
   # The repository's own tools (lefthook).
   - package-ecosystem: npm

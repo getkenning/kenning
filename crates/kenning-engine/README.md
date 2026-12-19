@@ -21,8 +21,7 @@ assert!(lookalike::is_lookalike(&sim, &Rules::default(), false));
 
 Supported: EVM (EIP-55 checksums), Solana, Bitcoin (Base58Check, bech32,
 bech32m) and Tron. The rules, and the cases every implementation has to
-pass, are in [docs/detection-rules.md](https://github.com/getkenning/kenning/blob/main/docs/detection-rules.md)
-and [tests/lookalikes/](https://github.com/getkenning/kenning/tree/main/tests/lookalikes).
+pass, are in [getkenning/spec](https://github.com/getkenning/spec).
 
 ## Licence
 

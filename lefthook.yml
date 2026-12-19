@@ -12,10 +12,6 @@ pre-commit:
     contrast:
       glob: "apps/desktop/ui/src/styles/tokens.css"
       run: node apps/desktop/scripts/check-contrast.mjs
-    site-types:
-      root: site/
-      glob: "site/src/**/*.ts"
-      run: npx tsc --noEmit
     clippy:
       glob: "*.rs"
       run: cargo clippy --workspace --all-targets -- -D warnings
