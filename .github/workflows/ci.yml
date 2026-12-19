@@ -39,21 +39,24 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Clippy
         run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      # Doc tests run on their own: see "Doc tests on Windows" in docs/development.md.
       - name: Tests
-        run: cargo test --workspace --locked
+        run: cargo test --workspace --all-targets --locked
+      - name: Doc tests
+        run: cargo test --workspace --doc --locked
 
   # The core, CLI and network crates are not tied to Windows: keep them so.
   portable:
-    name: core, cli, net (linux)
+    name: engine, core, cli, net (linux)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Clippy
-        run: cargo clippy -p kenning-core -p kenning-cli -p kenning-net -p kenning-labels --all-targets --locked -- -D warnings
+        run: cargo clippy -p kenning-engine -p kenning-core -p kenning-cli -p kenning-net -p kenning-labels --all-targets --locked -- -D warnings
       - name: Tests
-        run: cargo test -p kenning-core -p kenning-cli -p kenning-net -p kenning-labels --locked
+        run: cargo test -p kenning-engine -p kenning-core -p kenning-cli -p kenning-net -p kenning-labels --locked
 
   # The recognition engine stays offline and its licences clean (deny.toml).
   deny:

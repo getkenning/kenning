@@ -1,0 +1,22 @@
+[package]
+name = "kenning-engine"
+description = "Recognise crypto addresses and spot lookalikes (address poisoning). Pure: no files, no network."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["crypto", "address", "poisoning", "lookalike", "wallet"]
+categories = ["cryptography::cryptocurrencies", "parser-implementations"]
+
+[lints]
+workspace = true
+
+[dependencies]
+bech32 = "0.12.0"
+bs58 = { version = "0.5.1", default-features = false, features = ["alloc", "check"] }
+ed25519-dalek = { version = "2", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
+tiny-keccak = { version = "2.0.2", features = ["keccak"] }

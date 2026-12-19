@@ -211,7 +211,8 @@ npm run deny         # the licence check, and no network code in kenning-core
 ```
 
 ```
-crates/kenning-core     recognition, lookalikes, book, history, journal (no network code)
+crates/kenning-engine   recognition and lookalikes, no state: the part wallets embed
+crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
 crates/kenning-labels   built-in public labels, each with a source

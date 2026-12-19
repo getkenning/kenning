@@ -2,7 +2,7 @@
 
 This document is the specification for how Kenning decides what a copied
 address is. The code in `crates/kenning-core/src/classify.rs` and
-`lookalike.rs` implements it, and every rule has cases in
+`crates/kenning-engine/src/lookalike.rs` implements it, and every rule has cases in
 `tests/lookalikes/corpus.toml`. Change all three together.
 
 ## States

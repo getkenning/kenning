@@ -329,7 +329,7 @@ mod tests {
     use super::*;
     use crate::book::Entry;
     use crate::chain::parse;
-    use crate::lookalike::tests::evm;
+    use crate::testutil::evm;
 
     const BINANCE_14: &str = "0x28C6c06298d514Db089934071355E5743bf21d60";
 

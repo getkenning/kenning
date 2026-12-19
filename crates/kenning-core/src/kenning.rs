@@ -286,7 +286,7 @@ mod tests {
     use super::*;
     use crate::book::tests::tempdir;
     use crate::chain::parse;
-    use crate::lookalike::tests::evm;
+    use crate::testutil::evm;
 
     #[test]
     fn end_to_end_in_a_temp_home() {

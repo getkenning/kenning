@@ -40,7 +40,7 @@ Subjects follow [Conventional Commits](https://www.conventionalcommits.org/):
 
 - Types: `feat`, `fix`, `perf`, `refactor`, `style`, `docs`, `test`,
   `build`, `ci`, `chore`, `revert`.
-- Scopes are the part touched: `core`, `cli`, `net`, `desktop`,
+- Scopes are the part touched: `engine`, `core`, `cli`, `net`, `desktop`,
   `onboarding`, `book`, `check`, `journal`, `settings`, `guard`, `ui`,
   `landing`, …
 

@@ -28,8 +28,8 @@ details are made public, and you are credited unless you prefer not to be.
 
 ## How Kenning is built to be safe
 
-- **Local only.** The recognition engine (`crates/kenning-core`) has no
-  network code; `cargo deny` (`deny.toml`) fails the build if any is added.
+- **Local only.** The recognition engine and core (`crates/kenning-engine`,
+  `crates/kenning-core`) have no network code; `cargo deny` (`deny.toml`) fails the build if any is added.
 - **Network off by default.** When turned on, only the address being
   checked is sent, to the hosts listed in Settings and in `kenning-net`.
 - **Clipboard.** Read only on the shortcut, or on every copy if you choose;

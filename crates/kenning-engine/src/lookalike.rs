@@ -107,8 +107,10 @@ pub fn is_lookalike(sim: &Similarity, rules: &Rules, public: bool) -> bool {
 }
 
 /// Key used to find candidates quickly: chain plus the first `min_prefix`
-/// characters of the body, lowercased.
-pub(crate) fn bucket(address: &Address, rules: &Rules) -> Option<String> {
+/// characters of the body, lowercased. Two addresses can only be lookalikes
+/// when they share a bucket, so an index of known addresses can group them
+/// by it and compare a new address against one group only.
+pub fn bucket(address: &Address, rules: &Rules) -> Option<String> {
     let body = address.body();
     body.get(..rules.min_prefix).map(str::to_ascii_lowercase)
 }

@@ -1,6 +1,6 @@
 [package]
 name = "kenning-core"
-description = "Address recognition and lookalike detection for Kenning. No network I/O."
+description = "Books, history, journal and settings for Kenning, on top of kenning-engine. No network I/O."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,17 +11,14 @@ repository.workspace = true
 workspace = true
 
 [dependencies]
-bech32 = "0.12.0"
-bs58 = { version = "0.5.1", default-features = false, features = ["alloc", "check"] }
 csv = "1.4.0"
 directories = "6.0.0"
-ed25519-dalek = { version = "2", default-features = false }
 jiff = { version = "0.2.38", features = ["serde"] }
+kenning-engine = { path = "../kenning-engine", version = "0.1.0" }
 kenning-labels = { path = "../kenning-labels", version = "0.1.0" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 thiserror = "2.0.21"
-tiny-keccak = { version = "2.0.2", features = ["keccak"] }
 toml = "1"
 
 [dev-dependencies]

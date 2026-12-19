@@ -2391,17 +2391,14 @@ dependencies = [
 name = "kenning-core"
 version = "0.1.0"
 dependencies = [
- "bech32",
- "bs58",
  "csv",
  "directories",
- "ed25519-dalek",
  "jiff",
+ "kenning-engine",
  "kenning-labels",
  "serde",
  "serde_json",
  "thiserror 2.0.21",
- "tiny-keccak",
  "toml 1.1.8+spec-1.1.0",
 ]
 
@@ -2425,6 +2422,18 @@ dependencies = [
  "tauri-plugin-updater",
  "windows-sys 0.61.2",
  "winreg 0.56.0",
+]
+
+[[package]]
+name = "kenning-engine"
+version = "0.1.0"
+dependencies = [
+ "bech32",
+ "bs58",
+ "ed25519-dalek",
+ "serde",
+ "thiserror 2.0.21",
+ "tiny-keccak",
 ]
 
 [[package]]

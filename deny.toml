@@ -1,7 +1,8 @@
 # cargo-deny configuration.
 #
-# The important part is [bans]: kenning-core must never be able to talk to the
-# network. Run it scoped to the core crate:
+# The important part is [bans]: kenning-core, and kenning-engine under it,
+# must never be able to talk to the network. Run it scoped to the core crate,
+# whose dependency graph includes the engine:
 #
 #   cargo deny --manifest-path crates/kenning-core/Cargo.toml check
 #

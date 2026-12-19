@@ -8,7 +8,7 @@
     "dev:site": "npm --prefix site run dev",
     "shots": "npm --prefix apps/desktop run shots --",
     "check": "npm run check:rust && npm run check:ui && npm run check:site",
-    "check:rust": "cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace",
+    "check:rust": "cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace --all-targets && cargo test --workspace --doc",
     "check:ui": "npm --prefix apps/desktop run build && node apps/desktop/scripts/check-contrast.mjs",
     "check:site": "npm --prefix site run build",
     "deny": "cargo deny --manifest-path crates/kenning-core/Cargo.toml check"

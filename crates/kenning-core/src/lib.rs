@@ -1,23 +1,26 @@
-//! Kenning core: recognises crypto addresses and spots lookalikes.
+//! Kenning core: what the app and the command line remember.
+//!
+//! Books, history, the journal, settings and the built-in labels, on top of
+//! [`kenning_engine`], which does the recognising. The engine's modules are
+//! re-exported here, so `kenning_core::chain` and the rest keep working.
 //!
 //! This crate performs no network I/O. `deny.toml` keeps it that way.
 
 pub mod book;
-pub mod chain;
 pub mod classify;
 pub mod config;
-pub mod diff;
 pub mod error;
-pub mod extract;
 mod fsutil;
 pub mod history;
 pub mod interop;
 pub mod journal;
 mod kenning;
 pub mod labels;
-pub mod lookalike;
 pub mod message;
-pub mod secret;
+#[cfg(test)]
+mod testutil;
+
+pub use kenning_engine::{chain, diff, extract, lookalike, secret};
 
 pub use book::{Book, Edit, Entry, Owner};
 pub use chain::{Address, AddressKey, Chain, ParseError, parse};

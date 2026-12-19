@@ -7,7 +7,8 @@ that are easy to get wrong.
 
 | Path | What it is |
 |---|---|
-| `crates/kenning-core` | Recognition: books, labels, history, lookalike rules, secrets. No network code, ever (`deny.toml` enforces it). |
+| `crates/kenning-engine` | Recognition: addresses, lookalike rules, secrets. No state, no files, no network: the part other programs embed. |
+| `crates/kenning-core` | What Kenning remembers, on top of the engine: books, labels, history, journal, settings. No network code, ever (`deny.toml` enforces it, for the engine too). |
 | `crates/kenning-net` | On-chain lookups. Every host it may ask is listed here and shown to the user. |
 | `crates/kenning-labels` | The public labels built into the app. |
 | `crates/kenning-cli` | `ken`, the command line. |
@@ -52,16 +53,24 @@ CI runs these on every pull request (`.github/workflows/ci.yml`);
 
 ```bash
 cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
+cargo test --workspace --all-targets
+cargo test --workspace --doc
 cargo deny --manifest-path crates/kenning-core/Cargo.toml check
 cd apps/desktop && npm run build && node scripts/check-contrast.mjs
 cd site && npm run build
 ```
 
 `cargo test --workspace` needs Windows; elsewhere, test the portable crates:
-`cargo test -p kenning-core -p kenning-net -p kenning-labels -p kenning-cli`.
+`cargo test -p kenning-engine -p kenning-core -p kenning-net -p kenning-labels -p kenning-cli`.
 
 ## Things that are easy to get wrong
+
+- **Doc tests on Windows.** `tauri-build` links the VC runtime statically by
+  putting an empty `msvcrt.lib` in the desktop crate's build output and
+  adding that folder to the linker's search path. Cargo hands the folder to
+  every doc test built in the same run, which then fails to link
+  (`__CxxFrameHandler3`). So doc tests run in a command of their own,
+  `cargo test --workspace --doc`, which does not build the desktop crate.
 
 - **Formatting.** Neither Prettier nor `rustfmt` is applied to the whole
   tree. Running either on a file rewrites lines you did not change and buries
