@@ -12,6 +12,6 @@
     "deny": "cargo deny --manifest-path crates/kenning-core/Cargo.toml check"
   },
   "devDependencies": {
-    "lefthook": "2.2.2"
+    "lefthook": "2.3.3"
   }
 }
