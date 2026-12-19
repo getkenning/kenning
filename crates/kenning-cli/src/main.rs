@@ -4,6 +4,7 @@
 //! 20 lookalike, 2 usage or input error, 1 other error. `ken diff` exits 0 when
 //! the addresses are the same and 1 when they differ.
 
+mod mcp;
 mod render;
 mod serve;
 
@@ -24,7 +25,10 @@ use render::{BOLD, DIM};
     name = "ken",
     version,
     about = "Know what you copied. Names every crypto address and spots lookalikes. Local-only.",
-    args_conflicts_with_subcommands = true,
+    // Not `args_conflicts_with_subcommands`: it counts global options too, so
+    // `ken --home DIR ls` read `ls` as an address. A word after an address is
+    // text anyway, as clap matches a subcommand only before the first one.
+    override_usage = "ken [OPTIONS] <ADDRESS|TEXT>...\n       ken [OPTIONS] <COMMAND>",
     after_help = "Examples:\n  ken 0x28C6c06298d514Db089934071355E5743bf21d60\n  ken add 0x28C6…1d60 Binance --note \"my deposits\"\n  cast logs … | ken check -"
 )]
 struct Cli {
@@ -103,6 +107,9 @@ enum Command {
         #[arg(long, required = true)]
         stdio: bool,
     },
+    /// Run an MCP server over stdin/stdout, so AI agents can check addresses.
+    /// Read-only: agents cannot add or trust an address.
+    Mcp,
 }
 
 fn parse_owner(s: &str) -> Result<Owner, String> {
@@ -144,14 +151,19 @@ fn main() -> ExitCode {
 }
 
 fn open(cli: &Cli) -> Result<Kenning, Fail> {
-    let k = match &cli.home {
-        Some(home) => Kenning::open_at(home.clone())?,
-        None => Kenning::open()?,
-    };
+    let k = load(cli)?;
     for w in k.warnings() {
         eprintln!("ken: warning: {w}");
     }
     Ok(k)
+}
+
+/// Open Kenning without printing its warnings.
+fn load(cli: &Cli) -> kenning_core::Result<Kenning> {
+    match &cli.home {
+        Some(home) => Kenning::open_at(home.clone()),
+        None => Kenning::open(),
+    }
 }
 
 fn parse_address(s: &str) -> Result<kenning_core::Address, Fail> {
@@ -317,6 +329,13 @@ fn run(cli: Cli) -> Result<u8, Fail> {
         Command::Serve { .. } => {
             let k = open(&cli)?;
             serve::run(k)?;
+            Ok(0)
+        }
+        Command::Mcp => {
+            // Fail early on a broken directory and show its warnings once;
+            // each tool call then loads Kenning again.
+            open(&cli)?;
+            mcp::run(|| load(&cli).map_err(|e| e.to_string()))?;
             Ok(0)
         }
     }

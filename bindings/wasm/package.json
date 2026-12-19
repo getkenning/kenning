@@ -1,0 +1,56 @@
+{
+  "name": "@getkenning/engine",
+  "version": "0.1.0",
+  "description": "Recognise crypto addresses and spot lookalikes (address poisoning). Runs offline, as WebAssembly.",
+  "license": "MIT",
+  "homepage": "https://github.com/getkenning/kenning/tree/main/bindings/wasm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getkenning/kenning.git",
+    "directory": "bindings/wasm"
+  },
+  "bugs": "https://github.com/getkenning/kenning/issues",
+  "keywords": [
+    "crypto",
+    "address",
+    "address-poisoning",
+    "lookalike",
+    "wallet",
+    "ethereum",
+    "solana",
+    "bitcoin",
+    "tron",
+    "wasm"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/bundler/kenning.js",
+    "./dist/bundler/kenning_bg.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/bundler/kenning.d.ts",
+      "node": "./dist/node/kenning.cjs",
+      "default": "./dist/bundler/kenning.js"
+    },
+    "./web": {
+      "types": "./dist/web/kenning.d.ts",
+      "default": "./dist/web/kenning.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/bundler/kenning.d.ts",
+  "files": [
+    "dist/"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "smol-toml": "1.9.1"
+  }
+}

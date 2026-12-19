@@ -9,17 +9,16 @@
 //! An exact book entry wins over a lookalike so that "This is mine" sticks
 //! forever, as the brief requires.
 
-use std::collections::HashMap;
-
 use jiff::Timestamp;
+use kenning_engine::index::{self, Index};
 use serde::Serialize;
 
 use crate::book::{Book, Owner};
-use crate::chain::{Address, AddressKey, Chain};
-use crate::diff::{self, Span};
+use crate::chain::Address;
+use crate::diff::Span;
 use crate::history::{Contact, History};
 use crate::labels::{Label, LabelKind};
-use crate::lookalike::{self, Rules, Similarity};
+use crate::lookalike::{Rules, Similarity};
 use crate::message;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
@@ -79,9 +78,9 @@ impl From<Owner> for KnownKind {
     }
 }
 
+/// What the index keeps for a known address besides the address itself.
 #[derive(Clone, Debug)]
 struct Known {
-    address: Address,
     kind: KnownKind,
     label: Option<String>,
     note: Option<String>,
@@ -130,54 +129,44 @@ pub struct Recognition {
     pub detail: String,
 }
 
+/// Everything known, in the engine's [`Index`]: the same lookalike search
+/// that the SDKs use. [`KnownKind`]'s order is the index priority.
 #[derive(Clone, Debug, Default)]
 pub struct Recognizer {
-    rules: Rules,
-    known: Vec<Known>,
-    exact: HashMap<AddressKey, usize>,
-    buckets: HashMap<(Chain, String), Vec<usize>>,
+    index: Index<Known>,
 }
 
 impl Recognizer {
     pub fn new(rules: Rules) -> Self {
         Recognizer {
-            rules,
-            ..Default::default()
+            index: Index::new(rules),
         }
     }
 
     pub fn rules(&self) -> &Rules {
-        &self.rules
+        self.index.rules()
     }
 
     pub fn len(&self) -> usize {
-        self.known.len()
+        self.index.len()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.known.is_empty()
+        self.index.is_empty()
     }
 
-    fn insert(&mut self, k: Known) {
-        let key = k.address.key();
-        if let Some(&i) = self.exact.get(&key) {
-            if k.kind < self.known[i].kind {
-                self.known[i] = k;
-            }
-            return;
-        }
-        let i = self.known.len();
-        if let Some(b) = lookalike::bucket(&k.address, &self.rules) {
-            self.buckets.entry((k.address.chain(), b)).or_default().push(i);
-        }
-        self.exact.insert(key, i);
-        self.known.push(k);
+    fn insert(&mut self, address: Address, k: Known) {
+        self.index.insert(index::Entry {
+            address,
+            public: k.kind == KnownKind::Public,
+            priority: k.kind as u8,
+            value: k,
+        });
     }
 
     pub fn add_book(&mut self, book: &Book) {
         for e in book.entries() {
-            self.insert(Known {
-                address: e.address.clone(),
+            self.insert(e.address.clone(), Known {
                 kind: e.owner.into(),
                 label: Some(e.label.clone()),
                 note: e.note.clone(),
@@ -191,8 +180,7 @@ impl Recognizer {
 
     pub fn add_labels(&mut self, labels: &[Label]) {
         for l in labels {
-            self.insert(Known {
-                address: l.address.clone(),
+            self.insert(l.address.clone(), Known {
                 kind: KnownKind::Public,
                 label: Some(l.name.clone()),
                 note: None,
@@ -210,8 +198,7 @@ impl Recognizer {
         if c.flagged {
             return;
         }
-        self.insert(Known {
-            address: c.address.clone(),
+        self.insert(c.address.clone(), Known {
             kind: KnownKind::History,
             label: None,
             note: None,
@@ -230,41 +217,23 @@ impl Recognizer {
 
     /// All lookalike matches for `address`, best first.
     pub fn lookalikes(&self, address: &Address) -> Vec<LookalikeMatch> {
-        let key = address.key();
-        let Some(b) = lookalike::bucket(address, &self.rules) else {
-            return Vec::new();
-        };
-        let Some(ids) = self.buckets.get(&(address.chain(), b)) else {
-            return Vec::new();
-        };
-        let mut out: Vec<(KnownKind, LookalikeMatch)> = ids
-            .iter()
-            .map(|&i| &self.known[i])
-            .filter(|k| k.address.key() != key)
-            .filter_map(|k| {
-                let sim = lookalike::compare(address, &k.address);
-                lookalike::is_lookalike(&sim, &self.rules, k.kind == KnownKind::Public).then(|| {
-                    // Spans for the known side use its own comparison so
-                    // suffix runs line up from its end.
-                    let back = lookalike::compare(&k.address, address);
-                    (
-                        k.kind,
-                        LookalikeMatch {
-                            known: k.address.clone(),
-                            known_grouped: k.address.grouped(),
-                            known_kind: k.kind,
-                            known_label: k.label.clone(),
-                            known_last_seen: k.last_seen,
-                            similarity: sim,
-                            candidate_spans: diff::spans(address, &k.address, &sim),
-                            known_spans: diff::spans(&k.address, address, &back),
-                        },
-                    )
-                })
+        self.index
+            .lookalikes(address)
+            .into_iter()
+            .map(|m| {
+                let (a, k) = (&m.entry.address, &m.entry.value);
+                LookalikeMatch {
+                    known: a.clone(),
+                    known_grouped: a.grouped(),
+                    known_kind: k.kind,
+                    known_label: k.label.clone(),
+                    known_last_seen: k.last_seen,
+                    similarity: m.similarity,
+                    candidate_spans: m.candidate_spans,
+                    known_spans: m.known_spans,
+                }
             })
-            .collect();
-        out.sort_by(|(ka, a), (kb, b)| b.similarity.total().cmp(&a.similarity.total()).then(ka.cmp(kb)));
-        out.into_iter().map(|(_, m)| m).collect()
+            .collect()
     }
 
     /// Recognise `address`. `history` supplies contact stats; it is not
@@ -273,9 +242,9 @@ impl Recognizer {
         let key = address.key();
         let contact = history.get(&key).cloned();
         let exact = self
-            .exact
+            .index
             .get(&key)
-            .map(|&i| &self.known[i])
+            .map(|e| &e.value)
             .filter(|k| k.kind != KnownKind::History);
 
         let mut r = Recognition {

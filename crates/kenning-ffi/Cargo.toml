@@ -1,0 +1,36 @@
+[package]
+name = "kenning-ffi"
+description = "The kenning-engine API for other languages: UniFFI (Python, Kotlin, Swift) and WebAssembly"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+# lib: for bindings/wasm and the tests. cdylib: Python, Kotlin and Swift on
+# macOS. staticlib: Swift on iOS.
+crate-type = ["lib", "cdylib", "staticlib"]
+
+# The workspace forbids unsafe code. UniFFI and wasm-bindgen generate the
+# FFI glue (extern "C" functions, unsafe blocks) and allow unsafe on it, which
+# forbid would refuse; this crate denies unsafe instead and writes none.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[features]
+default = ["uniffi"]
+uniffi = ["dep:uniffi"]
+wasm = ["dep:tsify", "dep:wasm-bindgen"]
+
+[dependencies]
+kenning-engine = { path = "../kenning-engine", version = "0.1.0" }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
+tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }
+uniffi = { version = "0.33.0", optional = true }
+wasm-bindgen = { version = "0.2.130", optional = true }

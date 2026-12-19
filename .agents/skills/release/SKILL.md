@@ -1,6 +1,6 @@
 ---
 name: release
-description: Prepare a Kenning release (version bump in all three places, changelog section, release commit and tag) following docs/releasing.md. Use when the user says "release", "cut a release", "tag a version", "ship X.Y.Z", or "/release".
+description: Prepare a Kenning release (version bump in every manifest, changelog section, release commit and tag) following docs/releasing.md. Use when the user says "release", "cut a release", "tag a version", "ship X.Y.Z", or "/release".
 user-invocable: true
 ---
 
@@ -14,9 +14,9 @@ Working rules:
 
 - Check the tree first (`git status`). Uncommitted work that is not part of
   the release stays out of the release commit; ask if unsure.
-- After raising the version in `Cargo.toml` (workspace),
-  `apps/desktop/package.json` and `apps/desktop/src-tauri/tauri.conf.json`,
-  run `cargo check` so `Cargo.lock` follows.
+- After raising the version in the manifests that step 1 of
+  `docs/releasing.md` lists, run `cargo check` so `Cargo.lock` follows and
+  `npm install` in `bindings/wasm` so its lock file does.
 - The `## X.Y.Z` section of `CHANGELOG.md` becomes the release notes in the
   app: plain words, for users.
 - Before committing, run what CI will:

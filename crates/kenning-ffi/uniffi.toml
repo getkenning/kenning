@@ -1,0 +1,12 @@
+# How UniFFI names the generated bindings (bindings/kotlin, bindings/swift).
+# Python's package name is set by maturin (bindings/python/pyproject.toml).
+
+[bindings.kotlin]
+package_name = "io.github.getkenning.engine"
+cdylib_name = "kenning_ffi"
+
+[bindings.swift]
+module_name = "KenningEngine"
+ffi_module_name = "KenningEngineFFI"
+ffi_module_filename = "KenningEngineFFI"
+generate_module_map = true

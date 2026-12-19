@@ -1,0 +1,33 @@
+[package]
+name = "kenning-wasm"
+description = "kenning-engine for JavaScript and TypeScript, as WebAssembly (the npm package @getkenning/engine)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# wasm-bindgen's generated glue allows unsafe code, which forbid refuses;
+# this crate writes none.
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[dependencies]
+js-sys = "0.3.107"
+kenning-ffi = { path = "../../crates/kenning-ffi", default-features = false, features = ["wasm"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde-wasm-bindgen = "0.6.5"
+tsify = { version = "0.5.8", default-features = false, features = ["js"] }
+wasm-bindgen = "0.2.130"
+
+[package.metadata.wasm-pack.profile.release]
+# Smallest size; drop the names and the producers section that the
+# workspace's strip would have removed (it stays off for this crate).
+wasm-opt = ["-Oz", "--strip-debug", "--strip-producers"]

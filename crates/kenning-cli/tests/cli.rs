@@ -1,6 +1,7 @@
 use std::path::PathBuf;
 
 use assert_cmd::Command;
+use predicates::prelude::*;
 use predicates::str::contains;
 
 const BINANCE: &str = "0x28C6c06298d514Db089934071355E5743bf21d60";
@@ -148,6 +149,26 @@ fn rm_and_log() {
         .success()
         .stdout(contains("added"))
         .stdout(contains("removed"));
+}
+
+#[test]
+fn global_options_go_before_or_after_the_subcommand() {
+    let h = Home::new("global");
+    h.ken().args(["add", BINANCE, "Binance"]).assert().success();
+    for args in [
+        vec!["--home", h.0.to_str().unwrap(), "ls"],
+        vec!["ls", "--home", h.0.to_str().unwrap()],
+        vec!["--json", "ls"],
+    ] {
+        h.ken().args(&args).assert().success().stdout(contains("Binance"));
+    }
+    // A word after an address is part of the text, not a subcommand.
+    h.ken()
+        .args([BINANCE, "ls"])
+        .assert()
+        .code(0)
+        .stdout(contains("Binance"))
+        .stdout(contains("Your book").not());
 }
 
 #[test]

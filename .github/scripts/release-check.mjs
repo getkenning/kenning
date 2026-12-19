@@ -15,8 +15,17 @@ const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "
 const cargo = /\[workspace\.package\][^[]*?version\s*=\s*"([^"]+)"/s.exec(read("Cargo.toml"))?.[1];
 const pkg = JSON.parse(read("apps/desktop/package.json")).version;
 const conf = JSON.parse(read("apps/desktop/src-tauri/tauri.conf.json"));
+// The SDKs: npm and Maven keep their own version; Python's is the workspace's.
+const npm = JSON.parse(read("bindings/wasm/package.json")).version;
+const maven = /^version=(.+)$/m.exec(read("bindings/kotlin/gradle.properties"))?.[1]?.trim();
 
-const found = { "Cargo.toml (workspace)": cargo, "apps/desktop/package.json": pkg, "apps/desktop/src-tauri/tauri.conf.json": conf.version };
+const found = {
+  "Cargo.toml (workspace)": cargo,
+  "apps/desktop/package.json": pkg,
+  "apps/desktop/src-tauri/tauri.conf.json": conf.version,
+  "bindings/wasm/package.json": npm,
+  "bindings/kotlin/gradle.properties": maven,
+};
 const wrong = Object.entries(found).filter(([, v]) => v !== version);
 if (wrong.length) {
   fail(`tag ${tag}, but ${wrong.map(([f, v]) => `${f} says ${v ?? "nothing"}`).join(", ")}`);

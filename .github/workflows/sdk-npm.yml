@@ -1,0 +1,86 @@
+name: SDK npm
+
+# @getkenning/engine (bindings/wasm) to npm, when a release is published
+# (not as a pre-release) and PUBLISH_NPM is true. npm trusted publishing:
+# no token, the package's settings on npmjs.com name this workflow.
+# docs/releasing.md has the one-time setup.
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish, e.g. v0.1.0"
+        required: true
+        type: string
+      dry_run:
+        description: "Build and pack only: publish nothing"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: sdk-npm-${{ github.event.inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+  PUBLISH: ${{ vars.PUBLISH_NPM == 'true' && github.event.inputs.dry_run != 'true' }}
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # trusted publishing and provenance
+    defaults:
+      run:
+        working-directory: bindings/wasm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          submodules: true
+
+      - name: Check the version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::The tag is $TAG but bindings/wasm/package.json is $version"
+            exit 1
+          fi
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - run: rustup target add wasm32-unknown-unknown
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: wasm-pack
+
+      - name: Build and test
+        run: |
+          npm ci
+          npm run build
+          npm test
+          npm pack
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: npm-package
+          path: bindings/wasm/*.tgz
+          retention-days: 14
+
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        run: |
+          # Trusted publishing needs npm 11.5.1 or newer.
+          npm install -g npm@12
+          npm publish --access public

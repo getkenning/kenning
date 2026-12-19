@@ -15,12 +15,11 @@ pub mod history;
 pub mod interop;
 pub mod journal;
 mod kenning;
-pub mod labels;
 pub mod message;
 #[cfg(test)]
 mod testutil;
 
-pub use kenning_engine::{chain, diff, extract, lookalike, secret};
+pub use kenning_engine::{chain, diff, extract, index, labels, lookalike, secret};
 
 pub use book::{Book, Edit, Entry, Owner};
 pub use chain::{Address, AddressKey, Chain, ParseError, parse};

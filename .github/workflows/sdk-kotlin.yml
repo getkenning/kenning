@@ -1,0 +1,133 @@
+name: SDK Kotlin
+
+# io.github.getkenning:kenning-engine-jvm and kenning-engine-android
+# (bindings/kotlin) to Maven Central, when a release is published (not as a
+# pre-release) and PUBLISH_MAVEN is true. Needs the Central Portal token and
+# a signing key as secrets; docs/releasing.md has the one-time setup.
+#
+# The JVM jar carries kenning-ffi for every platform, each built on its own
+# system and put in JNA's folder for it; the Android library carries it for
+# the four Android ABIs, built with cargo-ndk.
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish, e.g. v0.1.0"
+        required: true
+        type: string
+      dry_run:
+        description: "Build and test only: publish nothing"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: sdk-kotlin-${{ github.event.inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+  PUBLISH: ${{ vars.PUBLISH_MAVEN == 'true' && github.event.inputs.dry_run != 'true' }}
+
+jobs:
+  natives:
+    name: natives (${{ matrix.jna }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # 22.04: an older glibc, so the library loads on older systems.
+          - { os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, jna: linux-x86-64, lib: libkenning_ffi.so }
+          - { os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, jna: linux-aarch64, lib: libkenning_ffi.so }
+          - { os: macos-latest, target: aarch64-apple-darwin, jna: darwin-aarch64, lib: libkenning_ffi.dylib }
+          - { os: macos-latest, target: x86_64-apple-darwin, jna: darwin-x86-64, lib: libkenning_ffi.dylib }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, jna: win32-x86-64, lib: kenning_ffi.dll }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+      - name: Build
+        shell: bash
+        env:
+          MACOSX_DEPLOYMENT_TARGET: "11.0"
+          # No C runtime to install beside the DLL.
+          RUSTFLAGS: ${{ contains(matrix.target, 'windows') && '-C target-feature=+crt-static' || '' }}
+        run: |
+          rustup target add "${{ matrix.target }}"
+          cargo build -p kenning-ffi --release --locked --target "${{ matrix.target }}"
+          mkdir -p "natives/${{ matrix.jna }}"
+          cp "target/${{ matrix.target }}/release/${{ matrix.lib }}" "natives/${{ matrix.jna }}/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: natives-${{ matrix.jna }}
+          path: natives
+          if-no-files-found: error
+          retention-days: 7
+
+  maven:
+    needs: natives
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: bindings/kotlin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+          submodules: true
+
+      - name: Check the version
+        run: |
+          version=$(sed -n 's/^version=//p' gradle.properties)
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::The tag is $TAG but bindings/kotlin/gradle.properties is $version"
+            exit 1
+          fi
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: natives-*
+          path: bindings/kotlin/natives
+          merge-multiple: true
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+      - name: Android toolchain
+        run: rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+      - uses: taiki-e/install-action@8ec25d6ca4de8cb6c8261af8377a9b9bab4fa112 # v2.91.5
+        with:
+          tool: cargo-ndk
+
+      # The tests load the library from the jar's own natives, as an app
+      # would.
+      - name: Build and test
+        run: |
+          ls -R natives
+          ./gradlew -Pkenning.natives="$PWD/natives" :jvm:test :jvm:jar :android:assembleRelease
+          unzip -l jvm/build/libs/jvm-*.jar | grep -E 'kenning_ffi'
+
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.MAVEN_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.MAVEN_SIGNING_KEY_PASSWORD }}
+        run: ./gradlew -Pkenning.natives="$PWD/natives" publishAndReleaseToMavenCentral
+
+      - name: Publish to a local repository (dry run)
+        if: env.PUBLISH != 'true'
+        run: ./gradlew -Pkenning.natives="$PWD/natives" publishToMavenLocal

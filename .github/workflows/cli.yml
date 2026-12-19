@@ -1,0 +1,430 @@
+name: CLI
+
+# The `ken` command line, for people who don't build it with cargo. The same
+# vX.Y.Z tag as release.yml builds `ken` for Linux (musl, static), macOS and
+# Windows, and adds the archives, their checksums, build provenance and the
+# winget manifests to that tag's draft release. Once the release is
+# published (not as a pre-release), the Homebrew tap and the Scoop bucket
+# are pointed at it, if PUBLISH_CLI_PACKAGES is true.
+# docs/releasing.md has the whole procedure and the one-time setup.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  release:
+    types: [released] # published, or a pre-release turned into a release
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to build again, e.g. v0.1.0"
+        required: true
+        type: string
+      dry_run:
+        description: "Build and package only: upload nothing to the release or the package repositories"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: cli-${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.event.release.tag_name || github.ref_name }}
+  DRY_RUN: ${{ github.event.inputs.dry_run == 'true' }}
+
+jobs:
+  build:
+    name: build (${{ matrix.target }})
+    if: github.event_name != 'release'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { target: x86_64-unknown-linux-musl, os: ubuntu-latest, run: true }
+          - { target: aarch64-unknown-linux-musl, os: ubuntu-24.04-arm, run: true }
+          - { target: aarch64-apple-darwin, os: macos-latest, run: true }
+          # Built on Apple silicon too: the toolchain targets Intel as is.
+          - { target: x86_64-apple-darwin, os: macos-latest, run: false }
+          - { target: x86_64-pc-windows-msvc, os: windows-latest, run: true }
+    env:
+      TARGET: ${{ matrix.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Check the version
+        shell: bash
+        run: |
+          version=$(cargo metadata --format-version 1 --no-deps \
+            | jq -r '.packages[] | select(.name == "kenning-cli") | .version')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::The tag is $TAG but kenning-cli is $version"
+            exit 1
+          fi
+
+      - name: Toolchain
+        shell: bash
+        run: rustup target add "$TARGET"
+
+      # ring (rustls' crypto) has C and assembly: musl-gcc builds it statically.
+      - name: musl
+        if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Build
+        shell: bash
+        run: |
+          if [[ "$TARGET" == *-musl ]]; then
+            export "CC_${TARGET//-/_}=musl-gcc"
+          fi
+          if [[ "$TARGET" == *-windows-msvc ]]; then
+            # The C runtime inside ken.exe: nothing to install beside it.
+            export RUSTFLAGS="-C target-feature=+crt-static"
+          fi
+          cargo build -p kenning-cli --release --locked --target "$TARGET"
+
+      - name: Run it
+        if: matrix.run
+        shell: bash
+        env:
+          KENNING_HOME: ${{ runner.temp }}/kenning # a fresh one: offline, no book
+        run: |
+          "target/$TARGET/release/ken" --version
+          "target/$TARGET/release/ken" 0x28C6c06298d514Db089934071355E5743bf21d60
+
+      # Flat archives: ken (or ken.exe), LICENSE and README.md side by side.
+      # cargo-binstall, the Homebrew formula and the Scoop manifest expect it.
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist package
+          cp LICENSE README.md package/
+          if [[ "$TARGET" == *-windows-msvc ]]; then
+            cp "target/$TARGET/release/ken.exe" package/
+            (cd package && 7z a -tzip "../dist/ken-$TARGET.zip" ken.exe LICENSE README.md)
+          else
+            cp "target/$TARGET/release/ken" package/
+            tar -C package -czf "dist/ken-$TARGET.tar.gz" ken LICENSE README.md
+          fi
+          ls -l dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ken-${{ matrix.target }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    name: add to the release
+    needs: build
+    runs-on: ubuntu-latest
+    # Waits for the Windows job of release.yml, which takes up to an hour.
+    timeout-minutes: 100
+    permissions:
+      contents: write # the release's files
+      actions: read # whether release.yml is still running
+      id-token: write # build provenance
+      attestations: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: ken-*
+          path: dist
+          merge-multiple: true
+
+      # For `winget install`, kept with the release: they are submitted to
+      # microsoft/winget-pkgs by hand, if at all (docs/releasing.md).
+      - name: winget manifests
+        shell: bash
+        run: |
+          version="${TAG#v}"
+          zip="ken-x86_64-pc-windows-msvc.zip"
+          sha=$(sha256sum "dist/$zip" | cut -d' ' -f1 | tr '[:lower:]' '[:upper:]')
+          repo="https://github.com/$GITHUB_REPOSITORY"
+          dir="winget/manifests/g/getkenning/ken/$version"
+          mkdir -p "$dir"
+          cat > "$dir/getkenning.ken.yaml" <<EOF
+          # yaml-language-server: \$schema=https://aka.ms/winget-manifest.version.1.10.0.schema.json
+          PackageIdentifier: getkenning.ken
+          PackageVersion: $version
+          DefaultLocale: en-US
+          ManifestType: version
+          ManifestVersion: 1.10.0
+          EOF
+          cat > "$dir/getkenning.ken.installer.yaml" <<EOF
+          # yaml-language-server: \$schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+          PackageIdentifier: getkenning.ken
+          PackageVersion: $version
+          InstallerType: zip
+          NestedInstallerType: portable
+          NestedInstallerFiles:
+            - RelativeFilePath: ken.exe
+              PortableCommandAlias: ken
+          ReleaseDate: $(date -u +%Y-%m-%d)
+          Installers:
+            - Architecture: x64
+              InstallerUrl: $repo/releases/download/$TAG/$zip
+              InstallerSha256: $sha
+          ManifestType: installer
+          ManifestVersion: 1.10.0
+          EOF
+          cat > "$dir/getkenning.ken.locale.en-US.yaml" <<EOF
+          # yaml-language-server: \$schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+          PackageIdentifier: getkenning.ken
+          PackageVersion: $version
+          PackageLocale: en-US
+          Publisher: Kenning
+          PublisherUrl: https://github.com/$GITHUB_REPOSITORY_OWNER
+          PackageName: ken
+          PackageUrl: $repo
+          License: MIT
+          LicenseUrl: $repo/blob/$TAG/LICENSE
+          ShortDescription: Know what you copied. Names every crypto address and spots lookalikes. Local-only.
+          Moniker: ken
+          Tags:
+            - crypto
+            - address-poisoning
+            - security
+            - cli
+          ReleaseNotesUrl: $repo/releases/tag/$TAG
+          ManifestType: defaultLocale
+          ManifestVersion: 1.10.0
+          EOF
+          (cd winget && zip -qr ../dist/ken-winget-manifests.zip manifests)
+          cat "$dir"/*.yaml
+
+      - name: Checksums
+        shell: bash
+        run: |
+          cd dist
+          sha256sum ken-* > ../ken.sha256
+          cat ../ken.sha256
+
+      # release.yml's Windows job creates the draft and writes SHA256SUMS.txt
+      # at its end; the lines for ken are added after that, or they would be
+      # overwritten. If release.yml is not running and there is no release
+      # (a rebuild of an old tag, say), the draft is made here.
+      - name: Wait for the draft release
+        if: env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          for _ in $(seq 150); do
+            if assets=$(gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null); then
+              if grep -qx SHA256SUMS.txt <<< "$assets"; then
+                echo "The release has the installers' checksums."
+                exit 0
+              fi
+            fi
+            running=$(gh run list --workflow release.yml --branch "$TAG" --limit 20 \
+              --json status --jq '[.[] | select(.status != "completed")] | length')
+            if [ "$running" = 0 ]; then
+              break
+            fi
+            sleep 30
+          done
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "::warning::The release has no SHA256SUMS.txt from release.yml; ken's checksums go in alone."
+          else
+            echo "No release for $TAG and release.yml is not running: drafting one."
+            node .github/scripts/changelog-section.mjs "${TAG#v}" > "$RUNNER_TEMP/notes.md" \
+              || echo "The command line, ken, for Linux, macOS and Windows." > "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --draft --verify-tag --title "Kenning $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+
+      - name: Upload
+        if: env.DRY_RUN != 'true'
+        shell: bash
+        run: |
+          gh release upload "$TAG" dist/ken-* --clobber
+          # Keep every line but ken's (a rebuild replaces them), then add ken's.
+          if gh release download "$TAG" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/old" --clobber; then
+            grep -Ev '^[0-9a-f]+ [ *]ken-' "$RUNNER_TEMP/old/SHA256SUMS.txt" > SHA256SUMS.txt || true
+          else
+            : > SHA256SUMS.txt
+          fi
+          cat ken.sha256 >> SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          gh release upload "$TAG" SHA256SUMS.txt --clobber
+
+      # Who built the archives, from which commit: checkable with
+      # `gh attestation verify`. GitHub offers this for public repositories.
+      - name: Build provenance
+        if: ${{ !github.event.repository.private && env.DRY_RUN != 'true' }}
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/ken-*.tar.gz
+            dist/ken-*.zip
+
+      - name: Keep the dry run's files
+        if: env.DRY_RUN == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dry-run
+          path: |
+            dist
+            ken.sha256
+          retention-days: 7
+
+  # The Homebrew tap and the Scoop bucket point at the published release:
+  # a draft's files are not downloadable, so this waits for the "released"
+  # event, or a rerun with Run workflow after publishing. It needs the
+  # DISTRIBUTION_TOKEN secret and the PUBLISH_CLI_PACKAGES variable set to
+  # true (docs/releasing.md); without the variable it is skipped.
+  packages:
+    name: homebrew and scoop
+    needs: release
+    if: >-
+      !cancelled() && !failure()
+      && vars.PUBLISH_CLI_PACKAGES == 'true'
+      && (github.event_name == 'release'
+          || (github.event_name == 'workflow_dispatch' && github.event.inputs.dry_run != 'true'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Is the release published?
+        id: published
+        shell: bash
+        run: |
+          state=$(gh release view "$TAG" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')
+          if [ "$state" != "false false" ]; then
+            echo "::notice::$TAG is a draft or a pre-release: the tap and the bucket stay as they are."
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Hashes of the published archives
+        if: steps.published.outputs.go == 'true'
+        shell: bash
+        run: |
+          mkdir dist
+          for t in aarch64-apple-darwin x86_64-apple-darwin aarch64-unknown-linux-musl x86_64-unknown-linux-musl; do
+            gh release download "$TAG" --pattern "ken-$t.tar.gz" --dir dist
+          done
+          gh release download "$TAG" --pattern "ken-x86_64-pc-windows-msvc.zip" --dir dist
+          (cd dist && sha256sum ken-*) | tee hashes.txt
+
+      - name: Homebrew formula and Scoop manifest
+        if: steps.published.outputs.go == 'true'
+        shell: bash
+        run: |
+          version="${TAG#v}"
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          sha() { awk -v f="ken-$1" '{ n = $2; sub(/^\*/, "", n) } n == f { print $1 }' hashes.txt; }
+          mkdir -p out/Formula out/bucket
+          cat > out/Formula/ken.rb <<EOF
+          # Written by $GITHUB_REPOSITORY's CLI workflow for each release: edit it there.
+          class Ken < Formula
+            desc "Know what you copied: names crypto addresses and spots lookalikes"
+            homepage "https://github.com/$GITHUB_REPOSITORY"
+            version "$version"
+            license "MIT"
+
+            on_macos do
+              on_arm do
+                url "$base/ken-aarch64-apple-darwin.tar.gz"
+                sha256 "$(sha aarch64-apple-darwin.tar.gz)"
+              end
+              on_intel do
+                url "$base/ken-x86_64-apple-darwin.tar.gz"
+                sha256 "$(sha x86_64-apple-darwin.tar.gz)"
+              end
+            end
+
+            on_linux do
+              on_arm do
+                url "$base/ken-aarch64-unknown-linux-musl.tar.gz"
+                sha256 "$(sha aarch64-unknown-linux-musl.tar.gz)"
+              end
+              on_intel do
+                url "$base/ken-x86_64-unknown-linux-musl.tar.gz"
+                sha256 "$(sha x86_64-unknown-linux-musl.tar.gz)"
+              end
+            end
+
+            def install
+              bin.install "ken"
+            end
+
+            test do
+              assert_match version.to_s, shell_output("#{bin}/ken --version")
+            end
+          end
+          EOF
+          jq -n \
+            --arg version "$version" \
+            --arg homepage "https://github.com/$GITHUB_REPOSITORY" \
+            --arg url "$base/ken-x86_64-pc-windows-msvc.zip" \
+            --arg hash "$(sha x86_64-pc-windows-msvc.zip)" \
+            --arg auto "https://github.com/$GITHUB_REPOSITORY/releases/download/v\$version/ken-x86_64-pc-windows-msvc.zip" \
+            '{
+              version: $version,
+              description: "Know what you copied: names crypto addresses and spots lookalikes",
+              homepage: $homepage,
+              license: "MIT",
+              architecture: { "64bit": { url: $url, hash: $hash } },
+              bin: "ken.exe",
+              checkver: "github",
+              autoupdate: {
+                architecture: { "64bit": { url: $auto } },
+                hash: { url: "$baseurl/SHA256SUMS.txt" }
+              }
+            }' > out/bucket/ken.json
+          cat out/Formula/ken.rb out/bucket/ken.json
+          if grep -q 'sha256 ""' out/Formula/ken.rb || [ "$(jq -r '.architecture."64bit".hash' out/bucket/ken.json)" = "" ]; then
+            echo "::error::An archive's hash is missing"
+            exit 1
+          fi
+
+      - name: Push to the tap and the bucket
+        if: steps.published.outputs.go == 'true'
+        shell: bash
+        env:
+          DISTRIBUTION_TOKEN: ${{ secrets.DISTRIBUTION_TOKEN }}
+        run: |
+          if [ -z "$DISTRIBUTION_TOKEN" ]; then
+            echo "::error::PUBLISH_CLI_PACKAGES is true but the DISTRIBUTION_TOKEN secret is missing (docs/releasing.md)"
+            exit 1
+          fi
+          push() { # repository, file
+            dir="$RUNNER_TEMP/$1"
+            git clone --depth 1 "https://x-access-token:$DISTRIBUTION_TOKEN@github.com/$GITHUB_REPOSITORY_OWNER/$1.git" "$dir"
+            cp "out/$2" "$dir/$2"
+            cd "$dir"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "$2"
+            if git diff --cached --quiet; then
+              echo "$1 already has ken ${TAG#v}."
+            else
+              git commit -m "chore: update ken to ${TAG#v}"
+              git push origin HEAD
+            fi
+            cd - > /dev/null
+          }
+          push homebrew-tap Formula/ken.rb
+          push scoop-bucket bucket/ken.json

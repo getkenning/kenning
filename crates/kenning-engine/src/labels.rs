@@ -1,10 +1,15 @@
 //! Public labels shipped with Kenning (the `kenning-labels` crate, from
-//! <https://github.com/getkenning/labels>).
+//! <https://github.com/getkenning/labels>), embedded at compile time so they
+//! work offline.
 
 use serde::{Deserialize, Serialize};
 
 use crate::chain::{self, Address, Chain};
-use crate::error::{Error, Result};
+
+/// A labels file that does not parse or holds an invalid label.
+#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
+#[error("{0}")]
+pub struct Error(String);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -39,15 +44,15 @@ struct RawLabel {
 }
 
 /// Parse one labels file for `chain`.
-pub fn parse(chain: Chain, text: &str) -> Result<Vec<Label>> {
-    let file: LabelFile = toml::from_str(text).map_err(|e| Error::Invalid(format!("{chain} labels: {e}")))?;
+pub fn parse(chain: Chain, text: &str) -> Result<Vec<Label>, Error> {
+    let file: LabelFile = toml::from_str(text).map_err(|e| Error(format!("{chain} labels: {e}")))?;
     file.labels
         .into_iter()
         .map(|raw| {
             let address = chain::parse_on(chain, &raw.address)
-                .map_err(|e| Error::Invalid(format!("{chain} label `{}`: {e}", raw.name)))?;
+                .map_err(|e| Error(format!("{chain} label `{}`: {e}", raw.name)))?;
             if raw.source.trim().is_empty() {
-                return Err(Error::Invalid(format!(
+                return Err(Error(format!(
                     "{chain} label `{}` has no source",
                     raw.name
                 )));

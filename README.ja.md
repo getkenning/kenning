@@ -150,6 +150,30 @@ $ ken 0x28C6C0aaAAaAAAaaAaAaAAaaAAaaaaaaAAaA1d60
 
 すべてのコマンドが `--json` に対応しています。`ken serve --stdio` はほかのプログラムと JSON-RPC で通信し、`ken paths` は Kenning のファイルの保存場所を表示します。
 
+## アプリに Kenning を組み込む
+
+ウォレット、取引所、決済ツールは、アドレスを使う前に同じチェックを実行できます。ユーザーが知っているアドレスか、それに似せたものか、新しいものか。エンジンはオフラインで、あなたのプログラムの中で動き、アプリと同じ答えを返します。どのパッケージもテストで [spec のコーパス](https://github.com/getkenning/spec)を通しています。
+
+| 言語 | パッケージ | ドキュメント |
+|---|---|---|
+| Rust | `kenning-engine` (crates.io) | [crates/kenning-engine](crates/kenning-engine/README.md) |
+| JavaScript, TypeScript | `@getkenning/engine` (npm) | [bindings/wasm](bindings/wasm/README.md) |
+| Python | `kenning-engine` (PyPI) | [bindings/python](bindings/python/README.md) |
+| Kotlin, Java, Android | `io.github.getkenning:kenning-engine-android`, `…-jvm` (Maven Central) | [bindings/kotlin](bindings/kotlin/README.md) |
+| Swift (iOS, macOS) | `KenningEngine` ([getkenning/kenning-swift](https://github.com/getkenning/kenning-swift)) | [bindings/swift](bindings/swift/README.md) |
+
+```ts
+import { KnownAddresses } from "@getkenning/engine";
+
+const known = new KnownAddresses();
+known.add("0x28C6c06298d514Db089934071355E5743bf21d60", "Binance 14");
+known.addPublicLabels();
+
+known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
+```
+
+パッケージは次のリリースから毎回公開されます。それまでは [bindings/](bindings) からビルドしてください。スクリプトや AI エージェント向けには `ken` 自体があります。`ken serve --stdio` は JSON-RPC を話し、`ken mcp` は読み取り専用のツールだけを持つ MCP サーバーです(エージェントはアドレスを追加したり信頼済みにしたりできません)。
+
 ## ネットワーク
 
 オンチェーン照会は、自分でオンにするまで無効です（トレイメニューまたは Settings から、あるいはコマンドごとに `--online` を指定）。オンにすると、Kenning は表示中のアドレスだけを、チェーンごとに 1 つの公開プロバイダーへ送信します。それ以外は何も送りません。
@@ -204,6 +228,8 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
+crates/kenning-ffi      the engine's API for other languages (UniFFI)
+bindings                the SDKs: JavaScript (wasm), Python, Kotlin, Swift
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
 spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```

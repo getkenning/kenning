@@ -160,6 +160,30 @@ $ ken 0x28C6C0aaAAaAAAaaAaAaAAaaAAaaaaaaAAaA1d60
 
 Every command takes `--json`. `ken serve --stdio` speaks JSON-RPC for other programs, and `ken paths` shows where Kenning keeps its files.
 
+## Use Kenning in your app
+
+Wallets, exchanges and payment tools can run the same check before an address is used: is it one the user knows, a lookalike of one, or new? The engine runs offline, inside your program, and gives the answers the app gives. Every package runs the [spec corpus](https://github.com/getkenning/spec) in its tests.
+
+| Language | Package | Docs |
+|---|---|---|
+| Rust | `kenning-engine` (crates.io) | [crates/kenning-engine](crates/kenning-engine/README.md) |
+| JavaScript, TypeScript | `@getkenning/engine` (npm) | [bindings/wasm](bindings/wasm/README.md) |
+| Python | `kenning-engine` (PyPI) | [bindings/python](bindings/python/README.md) |
+| Kotlin, Java, Android | `io.github.getkenning:kenning-engine-android`, `…-jvm` (Maven Central) | [bindings/kotlin](bindings/kotlin/README.md) |
+| Swift (iOS, macOS) | `KenningEngine` ([getkenning/kenning-swift](https://github.com/getkenning/kenning-swift)) | [bindings/swift](bindings/swift/README.md) |
+
+```ts
+import { KnownAddresses } from "@getkenning/engine";
+
+const known = new KnownAddresses();
+known.add("0x28C6c06298d514Db089934071355E5743bf21d60", "Binance 14");
+known.addPublicLabels();
+
+known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
+```
+
+The packages are published with each release from the next one on; until then, build them from [bindings/](bindings). For scripts and AI agents there is `ken` itself: `ken serve --stdio` speaks JSON-RPC, and `ken mcp` is an MCP server whose tools only read (an agent cannot add or trust an address).
+
 ## Network
 
 On-chain lookups are off until you turn them on (tray menu or Settings, or `--online` per command). When on, Kenning sends the address it is showing, and nothing else, to one public provider per chain:
@@ -215,6 +239,8 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
+crates/kenning-ffi      the engine's API for other languages (UniFFI)
+bindings                the SDKs: JavaScript (wasm), Python, Kotlin, Swift
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
 spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```

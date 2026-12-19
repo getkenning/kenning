@@ -1,0 +1,38 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "kenning-engine"
+description = "Recognise crypto addresses and spot lookalikes (address poisoning). Runs offline."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dynamic = ["version"]
+keywords = ["crypto", "address", "address-poisoning", "lookalike", "wallet", "ethereum", "solana", "bitcoin", "tron"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Security",
+    "Topic :: Office/Business :: Financial",
+]
+
+[project.urls]
+Homepage = "https://github.com/getkenning/kenning/tree/main/bindings/python"
+Source = "https://github.com/getkenning/kenning"
+Issues = "https://github.com/getkenning/kenning/issues"
+Rules = "https://github.com/getkenning/spec"
+
+[tool.maturin]
+manifest-path = "../../crates/kenning-ffi/Cargo.toml"
+bindings = "uniffi"
+module-name = "kenning_engine"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

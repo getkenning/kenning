@@ -1,0 +1,73 @@
+name: SDK crates.io
+
+# kenning-engine to crates.io, when a release is published (not as a
+# pre-release) and PUBLISH_CRATES is true. crates.io trusted publishing: no
+# token, the crate's settings on crates.io name this workflow. The first
+# version, and kenning-labels (getkenning/labels) before it, are published
+# by hand; docs/releasing.md has the steps.
+
+on:
+  release:
+    types: [released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to publish, e.g. v0.1.0"
+        required: true
+        type: string
+      dry_run:
+        description: "Package and check only: publish nothing"
+        required: false
+        type: boolean
+        default: true
+
+concurrency:
+  group: sdk-crates-${{ github.event.inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+  PUBLISH: ${{ github.event.inputs.dry_run != 'true' }}
+
+jobs:
+  crates:
+    if: vars.PUBLISH_CRATES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # trusted publishing
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Check the version
+        run: |
+          version=$(cargo metadata --format-version 1 --no-deps \
+            | jq -r '.packages[] | select(.name == "kenning-engine") | .version')
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::The tag is $TAG but kenning-engine is $version"
+            exit 1
+          fi
+          if cargo info "kenning-engine@$version" --registry crates-io > /dev/null 2>&1; then
+            echo "::notice::kenning-engine $version is already on crates.io."
+            echo "PUBLISH=false" >> "$GITHUB_ENV"
+          fi
+
+      - name: Package
+        run: cargo publish -p kenning-engine --locked --dry-run
+
+      - uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+        if: env.PUBLISH == 'true'
+        id: auth
+
+      - name: Publish
+        if: env.PUBLISH == 'true'
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+        run: cargo publish -p kenning-engine --locked

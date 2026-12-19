@@ -9,6 +9,8 @@
 //! * [`chain`]: parse and validate addresses (EVM, Solana, Bitcoin, Tron).
 //! * [`extract`]: every address in a piece of text.
 //! * [`lookalike`]: compare two addresses and apply the thresholds.
+//! * [`index`]: the addresses you know, and what a new one is next to them.
+//! * [`labels`]: the public labels built in (exchanges, tokens, contracts).
 //! * [`diff`]: the matching and differing runs, for showing a comparison.
 //! * [`secret`]: recovery phrases and private keys that should not be copied.
 //!
@@ -26,8 +28,12 @@
 pub mod chain;
 pub mod diff;
 pub mod extract;
+pub mod index;
+pub mod labels;
 pub mod lookalike;
 pub mod secret;
 
 pub use chain::{Address, AddressKey, Chain, ParseError, parse};
+pub use index::{Entry, Index, Match, Verdict};
+pub use labels::{Label, LabelKind};
 pub use lookalike::{Rules, Similarity};

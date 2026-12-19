@@ -150,6 +150,30 @@ $ ken 0x28C6C0aaAAaAAAaaAaAaAAaaAAaaaaaaAAaA1d60
 
 所有命令都支持 `--json`。`ken serve --stdio` 通过 JSON-RPC 与其他程序通信，`ken paths` 显示 Kenning 的文件存放位置。
 
+## 在你的应用里使用 Kenning
+
+钱包、交易所和支付工具可以在使用地址之前做同样的检查:这是用户认识的地址、仿冒它的地址,还是新地址?引擎离线运行,就在你的程序里,给出与应用相同的答案。每个包的测试都会跑一遍 [spec 语料](https://github.com/getkenning/spec)。
+
+| 语言 | 包 | 文档 |
+|---|---|---|
+| Rust | `kenning-engine` (crates.io) | [crates/kenning-engine](crates/kenning-engine/README.md) |
+| JavaScript、TypeScript | `@getkenning/engine` (npm) | [bindings/wasm](bindings/wasm/README.md) |
+| Python | `kenning-engine` (PyPI) | [bindings/python](bindings/python/README.md) |
+| Kotlin、Java、Android | `io.github.getkenning:kenning-engine-android`, `…-jvm` (Maven Central) | [bindings/kotlin](bindings/kotlin/README.md) |
+| Swift(iOS、macOS) | `KenningEngine` ([getkenning/kenning-swift](https://github.com/getkenning/kenning-swift)) | [bindings/swift](bindings/swift/README.md) |
+
+```ts
+import { KnownAddresses } from "@getkenning/engine";
+
+const known = new KnownAddresses();
+known.add("0x28C6c06298d514Db089934071355E5743bf21d60", "Binance 14");
+known.addPublicLabels();
+
+known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
+```
+
+从下一个版本起,每次发布都会发布这些包;在那之前,请从 [bindings/](bindings) 构建。脚本和 AI 智能体可以直接用 `ken`:`ken serve --stdio` 使用 JSON-RPC,`ken mcp` 是一个 MCP 服务器,它的工具只读(智能体无法添加地址,也无法把地址标为可信)。
+
 ## 网络
 
 链上查询在你开启之前一直是关闭的（可以在托盘菜单或 Settings 中开启，也可以在单条命令中加 `--online`）。开启后，Kenning 只会把当前显示的那个地址发送给每条链对应的一个公共服务商，不发送任何其他内容：
@@ -204,6 +228,8 @@ crates/kenning-engine   recognition and lookalikes, no state: the part wallets e
 crates/kenning-core     book, history, journal, settings (no network code)
 crates/kenning-net      optional on-chain lookups
 crates/kenning-cli      the `ken` binary
+crates/kenning-ffi      the engine's API for other languages (UniFFI)
+bindings                the SDKs: JavaScript (wasm), Python, Kotlin, Swift
 apps/desktop            tray app: Tauri 2, TypeScript, no UI framework
 spec                    detection rules and test corpus (getkenning/spec, a submodule)
 ```
