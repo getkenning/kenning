@@ -110,6 +110,11 @@ Things that are easy to get wrong:
   is.
 - **The wasm crate** keeps the release profile's `strip` off (see the root
   `Cargo.toml`); wasm-opt strips it instead.
+- **`kenning-ffi` keeps its symbols** in a release build (`strip =
+  "debuginfo"` in the root `Cargo.toml`): on Linux and Android
+  uniffi-bindgen reads the API from the symbol table, and without it says
+  "No UniFFI metadata found". Windows and macOS builds do not show the
+  mistake.
 
 ## Things that are easy to get wrong
 

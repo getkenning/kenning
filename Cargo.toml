@@ -26,3 +26,8 @@ strip = true
 # bindings/wasm/Cargo.toml).
 [profile.release.package.kenning-wasm]
 strip = false
+
+# uniffi-bindgen finds the API in the library's symbol table, which strip
+# removes from ELF files (Linux, Android): keep the symbols, drop the rest.
+[profile.release.package.kenning-ffi]
+strip = "debuginfo"
