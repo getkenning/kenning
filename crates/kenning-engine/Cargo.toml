@@ -16,7 +16,7 @@ workspace = true
 [dependencies]
 bech32 = "0.12.0"
 bs58 = { version = "0.5.1", default-features = false, features = ["alloc", "check"] }
-ed25519-dalek = { version = "2", default-features = false }
+ed25519-dalek = { version = "3", default-features = false }
 # The public labels live in getkenning/labels; a new tag there and here
 # brings new labels into the next release.
 kenning-labels = { git = "https://github.com/getkenning/labels", tag = "v0.1.0", version = "0.1.0" }
