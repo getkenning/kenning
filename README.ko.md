@@ -74,6 +74,16 @@
 
 위의 모든 과정은 여러분의 컴퓨터에서 일어납니다. [온체인 조회](#네트워크)를 켜지 않는 한 어디로도 아무것도 전송되지 않습니다.
 
+### 클립보드 가드
+
+주소 포이즈닝은 여러분이 직접 잘못된 주소를 복사하게 만듭니다. 클리퍼는 복사한 적 없는 잘못된 주소를 붙여넣게 만듭니다. Laplas나 MassJacker 같은 악성코드는 백그라운드에서 기다리다가 여러분이 주소를 복사하는 순간 자기 주소로 덮어쓰며, 앞뒤 글자가 같은 주소를 쓰는 경우도 많습니다.
+
+가드를 켜면 Kenning은 클립보드의 모든 변경을 지켜봅니다. 복사한 주소가 곧바로 같은 체인의 다른 주소로 바뀌었을 때, 그 사이에 키 입력이나 클릭이 없었거나, 맨 앞에 있는 프로그램이 아닌 다른 프로그램이 썼거나, 새 주소가 여러분의 주소와 닮았다면 바꿔치기로 판단합니다. 그러면 Kenning은 붙여넣지 말라고 알리고, 주소를 쓴 프로그램의 이름을 보여 주며, 클릭 한 번으로 여러분의 주소를 되돌려 놓습니다. 복구 구문이나 개인 키가 클립보드에 남아 있을 때도 경고합니다.
+
+**Protection › Run the test**는 지금 이 컴퓨터에서 주소를 바꿔치기하는 것이 있는지 보여 줍니다. Kenning이 체인마다 잘 알려진 공개 주소를 복사하고, 무언가가 그것을 덮어쓰는지 지켜봅니다.
+
+가드는 모든 복사를 읽으므로 직접 켜기 전까지 꺼져 있습니다(초기 설정에서 "Every time I copy"를 고르면 함께 제안합니다). 가드가 본 내용은 디스크에 기록되지 않습니다. 백신 프로그램은 아닙니다. 주소를 바꿔치기하는 것이 있다는 사실과 그것이 무엇인지 알려 줄 뿐, 제거는 여러분의 몫입니다.
+
 ## 시작하기
 
 ### 사전 요구 사항
@@ -84,6 +94,8 @@
 - WebView2 (Windows 11에 기본 포함)
 
 ### 데스크톱 앱 (권장)
+
+설치 파일은 [릴리스 페이지](https://github.com/getkenning/kenning/releases)에 있습니다. 버전 0.1.0은 베타입니다. 소스에서 실행하려면 다음과 같이 하세요.
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -176,13 +188,18 @@ known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 
 ## 네트워크
 
-온체인 조회는 직접 켜기 전까지 꺼져 있습니다(트레이 메뉴나 Settings에서 켜거나, 명령마다 `--online` 사용). 켜면 Kenning은 화면에 표시 중인 주소만 체인마다 하나의 공개 제공자에게 보냅니다. 그 밖에는 아무것도 보내지 않습니다.
+온체인 조회는 직접 켜기 전까지 꺼져 있습니다(트레이 메뉴나 Settings에서 켜거나, 명령마다 `--online` 사용). 켜면 Kenning은 화면에 표시 중인 주소만 네트워크마다 하나의 공개 제공자에게 보냅니다. 그 밖에는 아무것도 보내지 않습니다. EVM 주소는 Settings에서 선택한 모든 EVM 네트워크에서 조회하며, 처음에는 여섯 개 모두 선택되어 있습니다.
 
 | 체인 | 호스트 |
 |---|---|
-| EVM (Ethereum mainnet) | `eth.blockscout.com` |
+| Ethereum | `eth.blockscout.com` |
+| Base | `mainnet.base.org` |
+| Arbitrum | `arb1.arbitrum.io` |
+| Optimism | `explorer.optimism.io` |
+| Polygon | `polygon-bor-rpc.publicnode.com` |
+| BNB Chain | `bsc-dataseed.bnbchain.org` |
 | Solana | `api.mainnet-beta.solana.com` 또는 직접 지정한 RPC |
-| Bitcoin | `mempool.space` |
+| Bitcoin | `mempool.space` 또는 직접 운영하는 서버 |
 | Tron | `api.trongrid.io` |
 
 주소가 사용된 적이 있는지, 거래 횟수, 검증된 컨트랙트인지를 보여 줍니다. 한 번도 사용되지 않은 닮은 주소는 강력한 위험 신호입니다. 응답은 1시간 동안 캐시됩니다. 조회 기능은 `crates/kenning-net`에 있고, `crates/kenning-core`에는 네트워크 코드가 들어가지 않습니다. 이 규칙은 `cargo deny`로 강제합니다.
@@ -205,12 +222,15 @@ known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 
 | 완료 | 진행 중 | 다음 |
 |---|---|---|
-| 체크섬을 포함한 EVM, Solana, Bitcoin, Tron 지원 | GitHub 설치 파일을 포함한 첫 릴리스 | Linux와 macOS |
-| 공개 규칙과 17개 테스트 케이스를 갖춘 닮은 주소 탐지 | | 서명된 설치 파일 |
-| 배지, 닮은 주소 창, 상세 정보 창 | | 오픈 소스 지갑에 내장할 수 있는 라이브러리 형태의 엔진 |
-| JSON 출력과 JSON-RPC를 지원하는 명령줄 도구 | | 버전 관리되는 명세로서의 탐지 규칙 |
+| 체크섬을 포함한 EVM, Solana, Bitcoin, Tron 지원 | npm, PyPI, Maven Central, crates.io, Swift Package Manager에 엔진 패키지 게시 | Linux와 macOS |
+| 공개 규칙과 17개 테스트 케이스를 갖춘 닮은 주소 탐지 | Homebrew와 Scoop으로 `ken` 배포 | 서명된 설치 파일 |
+| 배지, 닮은 주소 창, 상세 정보 창 | | 버전 관리되는 명세로서의 탐지 규칙 |
+| 클리퍼 악성코드를 막는 클립보드 가드와 클립보드 테스트 | | |
+| JSON 출력, JSON-RPC, MCP 서버를 지원하는 명령줄 도구 | | |
 | 팀 주소록, 로컬 저널, Safe{Wallet} 가져오기 | | |
 | 온체인 조회(기본값 꺼짐) | | |
+| GitHub 설치 파일을 포함한 첫 릴리스(0.1.0 베타) | | |
+| Rust, JavaScript, Python, Kotlin, Swift용 라이브러리 형태의 엔진 | | |
 
 버전별 변경 사항은 [변경 내역](CHANGELOG.md)에서 볼 수 있습니다.
 

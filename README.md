@@ -95,6 +95,8 @@ The guard reads every copy, so it is off until you turn it on (the onboarding of
 
 ### Desktop app (recommended)
 
+The installer is on the [releases page](https://github.com/getkenning/kenning/releases). Version 0.1.0 is a beta. To run Kenning from source instead:
+
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
 cd kenning/apps/desktop
@@ -186,13 +188,18 @@ The packages are published with each release from the next one on; until then, b
 
 ## Network
 
-On-chain lookups are off until you turn them on (tray menu or Settings, or `--online` per command). When on, Kenning sends the address it is showing, and nothing else, to one public provider per chain:
+On-chain lookups are off until you turn them on (tray menu or Settings, or `--online` per command). When on, Kenning sends the address it is showing, and nothing else, to one public provider per network. An EVM address is looked up on each EVM network chosen in Settings, all six to begin with:
 
 | Chain | Host |
 |---|---|
-| EVM (Ethereum mainnet) | `eth.blockscout.com` |
+| Ethereum | `eth.blockscout.com` |
+| Base | `mainnet.base.org` |
+| Arbitrum | `arb1.arbitrum.io` |
+| Optimism | `explorer.optimism.io` |
+| Polygon | `polygon-bor-rpc.publicnode.com` |
+| BNB Chain | `bsc-dataseed.bnbchain.org` |
 | Solana | `api.mainnet-beta.solana.com`, or your own RPC |
-| Bitcoin | `mempool.space` |
+| Bitcoin | `mempool.space`, or your own server |
 | Tron | `api.trongrid.io` |
 
 It shows whether an address has ever been used, its transaction count, and whether it is a verified contract. A lookalike that was never used is a strong sign. Answers are cached for an hour. The lookups live in `crates/kenning-net`; `crates/kenning-core` stays free of network code, and `cargo deny` enforces it.
@@ -215,13 +222,15 @@ Everything lives in `~/.kenning` (or `KENNING_HOME`):
 
 | Done | Now | Next |
 |---|---|---|
-| EVM, Solana, Bitcoin and Tron, with checksums | First release, with installers on GitHub | Linux and macOS |
-| Lookalike detection with public rules and 17 test cases | | Signed installers |
-| Badge, lookalike window and details window | | The engine as a library that open-source wallets can embed |
+| EVM, Solana, Bitcoin and Tron, with checksums | Engine packages on npm, PyPI, Maven Central, crates.io and Swift Package Manager | Linux and macOS |
+| Lookalike detection with public rules and 17 test cases | `ken` from Homebrew and Scoop | Signed installers |
+| Badge, lookalike window and details window | | Detection rules as a versioned specification |
 | Clipboard guard against clipper malware, with a clipboard test | | |
-| Command line with JSON output and JSON-RPC | | Detection rules as a versioned specification |
+| Command line with JSON output, JSON-RPC and an MCP server | | |
 | Team books, a local journal, Safe{Wallet} import | | |
 | On-chain lookups, off by default | | |
+| First release, with installers on GitHub (0.1.0, beta) | | |
+| The engine as a library for Rust, JavaScript, Python, Kotlin and Swift | | |
 
 What changed in each version is in the [changelog](CHANGELOG.md).
 

@@ -74,6 +74,16 @@ Nie chciałem pisać kolejnego ostrzeżenia, które ludzie mają przeczytać. Ch
 
 Wszystko powyżej dzieje się na twoim komputerze. Nic nie jest nigdzie wysyłane, chyba że włączysz [zapytania on-chain](#sieć).
 
+### Strażnik schowka
+
+Zatruwanie adresów sprawia, że sam kopiujesz zły adres. Clipper sprawia, że wklejasz zły adres, choć go nie kopiowałeś: malware taki jak Laplas czy MassJacker czeka w tle i w chwili, gdy kopiujesz adres, nadpisuje go własnym, często takim, który ma te same pierwsze i ostatnie znaki.
+
+Gdy strażnik jest włączony, Kenning obserwuje każdą zmianę schowka. Skopiowany adres, który po chwili zostaje zastąpiony innym adresem z tego samego łańcucha, uznaje za podmieniony, jeśli w międzyczasie nie było żadnego klawisza ani kliknięcia, jeśli zapisał go program inny niż ten na pierwszym planie albo jeśli nowy adres przypomina twój. Kenning mówi wtedy, żeby nie wklejać, podaje nazwę programu, który to zapisał, i jednym kliknięciem przywraca twój adres. Ostrzega też, gdy w schowku zostanie fraza odzyskiwania albo klucz prywatny.
+
+**Protection › Run the test** pokazuje, czy coś na twoim komputerze właśnie teraz podmienia adresy: Kenning kopiuje dobrze znany publiczny adres z każdego łańcucha i patrzy, czy coś go nadpisze.
+
+Strażnik czyta każde kopiowanie, więc jest wyłączony, dopóki go nie włączysz (podczas konfiguracji pojawia się przy opcji „Every time I copy”). Nic z tego, co widzi, nie trafia na dysk. To nie antywirus: mówi, że coś podmienia adresy i co to jest, a usunięcie tego należy do ciebie.
+
 ## Pierwsze kroki
 
 ### Wymagania
@@ -84,6 +94,8 @@ Wszystko powyżej dzieje się na twoim komputerze. Nic nie jest nigdzie wysyłan
 - WebView2, który jest częścią Windows 11
 
 ### Aplikacja desktopowa (zalecana)
+
+Instalator znajdziesz na [stronie wydań](https://github.com/getkenning/kenning/releases). Wersja 0.1.0 to beta. Aby zamiast tego uruchomić Kenninga ze źródeł:
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -176,13 +188,18 @@ Paczki będą publikowane z każdym wydaniem, począwszy od następnego; do tego
 
 ## Sieć
 
-Zapytania on-chain są wyłączone, dopóki ich nie włączysz (w menu zasobnika, w Settings albo flagą `--online` dla pojedynczego polecenia). Gdy są włączone, Kenning wysyła wyświetlany adres, i nic poza nim, do jednego publicznego dostawcy dla każdego łańcucha:
+Zapytania on-chain są wyłączone, dopóki ich nie włączysz (w menu zasobnika, w Settings albo flagą `--online` dla pojedynczego polecenia). Gdy są włączone, Kenning wysyła wyświetlany adres, i nic poza nim, do jednego publicznego dostawcy dla każdej sieci. Adres EVM jest sprawdzany w każdej sieci EVM wybranej w Settings, na początku we wszystkich sześciu:
 
 | Łańcuch | Host |
 |---|---|
-| EVM (Ethereum mainnet) | `eth.blockscout.com` |
+| Ethereum | `eth.blockscout.com` |
+| Base | `mainnet.base.org` |
+| Arbitrum | `arb1.arbitrum.io` |
+| Optimism | `explorer.optimism.io` |
+| Polygon | `polygon-bor-rpc.publicnode.com` |
+| BNB Chain | `bsc-dataseed.bnbchain.org` |
 | Solana | `api.mainnet-beta.solana.com` albo twój własny RPC |
-| Bitcoin | `mempool.space` |
+| Bitcoin | `mempool.space` albo twój własny serwer |
 | Tron | `api.trongrid.io` |
 
 Kenning pokazuje, czy adres był kiedykolwiek używany, ile ma transakcji i czy jest zweryfikowanym kontraktem. Sobowtór, którego nikt nigdy nie używał, to mocny sygnał ostrzegawczy. Odpowiedzi trafiają do pamięci podręcznej na godzinę. Kod zapytań znajduje się w `crates/kenning-net`; `crates/kenning-core` pozostaje wolny od kodu sieciowego, a pilnuje tego `cargo deny`.
@@ -205,12 +222,15 @@ Wszystko trafia do `~/.kenning` (albo `KENNING_HOME`):
 
 | Gotowe | Teraz | Dalej |
 |---|---|---|
-| EVM, Solana, Bitcoin i Tron, z sumami kontrolnymi | Pierwsze wydanie z instalatorami na GitHubie | Linux i macOS |
-| Wykrywanie sobowtórów z publicznymi regułami i 17 przypadkami testowymi | | Podpisane instalatory |
-| Badge, okno sobowtóra i okno szczegółów | | Silnik jako biblioteka, którą mogą osadzać portfele open source |
-| Wiersz poleceń z wyjściem JSON i JSON-RPC | | Reguły wykrywania jako wersjonowana specyfikacja |
+| EVM, Solana, Bitcoin i Tron, z sumami kontrolnymi | Paczki silnika w npm, PyPI, Maven Central, crates.io i Swift Package Manager | Linux i macOS |
+| Wykrywanie sobowtórów z publicznymi regułami i 17 przypadkami testowymi | `ken` z Homebrew i Scoop | Podpisane instalatory |
+| Badge, okno sobowtóra i okno szczegółów | | Reguły wykrywania jako wersjonowana specyfikacja |
+| Strażnik schowka chroniący przed clipperami, z testem schowka | | |
+| Wiersz poleceń z wyjściem JSON, JSON-RPC i serwerem MCP | | |
 | Książki zespołowe, lokalny dziennik, import z Safe{Wallet} | | |
 | Zapytania on-chain, domyślnie wyłączone | | |
+| Pierwsze wydanie z instalatorami na GitHubie (0.1.0, beta) | | |
+| Silnik jako biblioteka dla Rusta, JavaScriptu, Pythona, Kotlina i Swifta | | |
 
 Co zmieniło się w poszczególnych wersjach, znajdziesz na [liście zmian](CHANGELOG.md).
 

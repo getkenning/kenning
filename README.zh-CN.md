@@ -74,6 +74,16 @@
 
 以上所有操作都在你的电脑上完成。除非你开启[链上查询](#网络)，否则不会向任何地方发送数据。
 
+### 剪贴板守护
+
+地址投毒是让你自己复制错误的地址。剪贴板劫持则是让你粘贴一个你从未复制过的地址：Laplas、MassJacker 这类恶意软件潜伏在后台，在你复制地址的一瞬间用它自己的地址覆盖，而且往往首尾字符与你的相同。
+
+开启守护后，Kenning 会监视剪贴板的每一次变化。如果你复制的地址很快被同一条链上的另一个地址取代，并且期间没有任何按键或点击，或者写入它的不是当前位于前台的程序，或者新地址与你的地址相似，Kenning 就会判定为调包。它会提醒你不要粘贴，指出是哪个程序写入的，并让你点一下就能放回自己的地址。如果助记词或私钥留在剪贴板里，它也会提醒你。
+
+**Protection › Run the test** 可以检查你的电脑上此刻是否有程序在调换地址：Kenning 会复制每条链上一个众所周知的公开地址，然后观察是否有程序覆盖它。
+
+守护会读取每一次复制，因此在你开启之前一直是关闭的（初始设置中选择“Every time I copy”时会询问是否开启）。它看到的任何内容都不会写入磁盘。它不是杀毒软件：它会告诉你有程序在调换地址以及是哪个程序，清除它则需要你自己动手。
+
 ## 快速上手
 
 ### 环境要求
@@ -84,6 +94,8 @@
 - WebView2，Windows 11 已自带
 
 ### 桌面应用（推荐）
+
+安装包在[发布页面](https://github.com/getkenning/kenning/releases)。0.1.0 是测试版。如需从源码运行：
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -176,13 +188,18 @@ known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 
 ## 网络
 
-链上查询在你开启之前一直是关闭的（可以在托盘菜单或 Settings 中开启，也可以在单条命令中加 `--online`）。开启后，Kenning 只会把当前显示的那个地址发送给每条链对应的一个公共服务商，不发送任何其他内容：
+链上查询在你开启之前一直是关闭的（可以在托盘菜单或 Settings 中开启，也可以在单条命令中加 `--online`）。开启后，Kenning 只会把当前显示的那个地址发送给每个网络对应的一个公共服务商，不发送任何其他内容。EVM 地址会在 Settings 中选定的每个 EVM 网络上查询，默认六个全选：
 
 | 链 | 主机 |
 |---|---|
-| EVM (Ethereum mainnet) | `eth.blockscout.com` |
+| Ethereum | `eth.blockscout.com` |
+| Base | `mainnet.base.org` |
+| Arbitrum | `arb1.arbitrum.io` |
+| Optimism | `explorer.optimism.io` |
+| Polygon | `polygon-bor-rpc.publicnode.com` |
+| BNB Chain | `bsc-dataseed.bnbchain.org` |
 | Solana | `api.mainnet-beta.solana.com`，或你自己的 RPC |
-| Bitcoin | `mempool.space` |
+| Bitcoin | `mempool.space`，或你自己的服务器 |
 | Tron | `api.trongrid.io` |
 
 它会显示该地址是否被使用过、交易笔数，以及是否为已验证合约。一个从未被使用过的仿冒地址是很强的危险信号。查询结果缓存一小时。查询代码位于 `crates/kenning-net`；`crates/kenning-core` 不含任何网络代码，并由 `cargo deny` 强制保证。
@@ -205,12 +222,15 @@ known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 
 | 已完成 | 进行中 | 下一步 |
 |---|---|---|
-| EVM、Solana、Bitcoin 和 Tron，支持校验和 | 首个版本，在 GitHub 上提供安装包 | Linux 和 macOS |
-| 仿冒地址检测，规则公开，附 17 个测试用例 | | 签名的安装包 |
-| 徽标、仿冒地址窗口和详情窗口 | | 将引擎做成库，供开源钱包集成 |
-| 命令行，支持 JSON 输出和 JSON-RPC | | 将检测规则整理为带版本号的规范 |
+| EVM、Solana、Bitcoin 和 Tron，支持校验和 | 在 npm、PyPI、Maven Central、crates.io 和 Swift Package Manager 上发布引擎包 | Linux 和 macOS |
+| 仿冒地址检测，规则公开，附 17 个测试用例 | 通过 Homebrew 和 Scoop 安装 `ken` | 签名的安装包 |
+| 徽标、仿冒地址窗口和详情窗口 | | 将检测规则整理为带版本号的规范 |
+| 防范剪贴板劫持软件的剪贴板守护，附剪贴板测试 | | |
+| 命令行，支持 JSON 输出、JSON-RPC 和 MCP 服务器 | | |
 | 团队地址簿、本地日志、Safe{Wallet} 导入 | | |
 | 链上查询，默认关闭 | | |
+| 首个版本，在 GitHub 上提供安装包（0.1.0 测试版） | | |
+| 引擎作为库，支持 Rust、JavaScript、Python、Kotlin 和 Swift | | |
 
 各版本的变更见[更新日志](CHANGELOG.md)。
 

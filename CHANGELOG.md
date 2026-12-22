@@ -4,6 +4,27 @@ What changed in each version of Kenning, newest first. A version's section
 is also its release notes: the app shows it under "What's new", and when it
 offers an update.
 
+## Unreleased
+
+### Command line
+
+- `ken` as a ready-made download for Windows, macOS and Linux, next to the
+  installers, with no Rust needed.
+- `ken mcp`, a server for AI agents (MCP): they can check and compare
+  addresses, and cannot add or trust one.
+
+### For other apps
+
+- The recognition engine as a library for Rust, JavaScript, Python, Kotlin
+  (with Android) and Swift, with the same rules and the same answers as the
+  app.
+
+### Security
+
+- Newer versions of the libraries behind on-chain lookups and updates, which
+  fix known flaws in encrypted connections and certificate checks.
+- The updater no longer unpacks archives: Kenning's updates never were any.
+
 ## 0.1.0
 
 The first beta. The installers are not code-signed yet, so Windows
