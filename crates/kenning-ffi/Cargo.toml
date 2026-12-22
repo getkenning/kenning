@@ -28,7 +28,7 @@ uniffi = ["dep:uniffi"]
 wasm = ["dep:tsify", "dep:wasm-bindgen"]
 
 [dependencies]
-kenning-engine = { path = "../kenning-engine", version = "0.1.0" }
+kenning-engine = { path = "../kenning-engine", version = "0.2.0" }
 serde = { version = "1.0.229", features = ["derive"] }
 thiserror = "2.0.21"
 tsify = { version = "0.5.8", default-features = false, features = ["js"], optional = true }

@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 스타"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="버전 0.1.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="버전 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="라이선스: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Rust로 개발"></a>
 </p>
@@ -95,7 +95,7 @@
 
 ### 데스크톱 앱 (권장)
 
-설치 파일은 [릴리스 페이지](https://github.com/getkenning/kenning/releases)에 있습니다. 버전 0.1.0은 베타입니다. 소스에서 실행하려면 다음과 같이 하세요.
+설치 파일은 [릴리스 페이지](https://github.com/getkenning/kenning/releases)에 있습니다. 소스에서 실행하려면 다음과 같이 하세요.
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -112,7 +112,7 @@ npx tauri dev
 npx tauri build
 ```
 
-이 명령은 `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe`(사용자별 설치, 관리자 권한 불필요)와 `target/release/bundle/msi/Kenning_0.1.0_x64_en-US.msi`를 만듭니다. 둘 다 아직 코드 서명이 되어 있지 않아, 실행 전에 Windows SmartScreen이 한 번 확인을 요청합니다. 설치 프로그램 이미지는 `apps/desktop/scripts/make-installer-art.py`로 만듭니다. 설치된 앱이 업데이트를 받을 수 있도록 릴리스를 게시하는 방법은 [docs/releasing.md](docs/releasing.md)를 참고하세요.
+이 명령은 `target/release/bundle/nsis/Kenning_0.2.0_x64-setup.exe`(사용자별 설치, 관리자 권한 불필요)와 `target/release/bundle/msi/Kenning_0.2.0_x64_en-US.msi`를 만듭니다. 둘 다 아직 코드 서명이 되어 있지 않아, 실행 전에 Windows SmartScreen이 한 번 확인을 요청합니다. 설치 프로그램 이미지는 `apps/desktop/scripts/make-installer-art.py`로 만듭니다. 설치된 앱이 업데이트를 받을 수 있도록 릴리스를 게시하는 방법은 [docs/releasing.md](docs/releasing.md)를 참고하세요.
 
 ### CLI
 
@@ -184,7 +184,7 @@ known.addPublicLabels();
 known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 ```
 
-패키지는 다음 릴리스부터 릴리스마다 게시됩니다. 그전까지는 [bindings/](bindings)에서 빌드하세요. 스크립트와 AI 에이전트를 위해서는 `ken` 자체가 있습니다. `ken serve --stdio`는 JSON-RPC로 말하고, `ken mcp`는 읽기 전용 도구만 가진 MCP 서버입니다(에이전트는 주소를 추가하거나 신뢰할 수 없습니다).
+패키지는 아직 레지스트리에 게시되지 않았습니다. 게시되기 전까지는 [bindings/](bindings)에서 빌드하세요. 스크립트와 AI 에이전트를 위해서는 `ken` 자체가 있습니다. `ken serve --stdio`는 JSON-RPC로 말하고, `ken mcp`는 읽기 전용 도구만 가진 MCP 서버입니다(에이전트는 주소를 추가하거나 신뢰할 수 없습니다).
 
 ## 네트워크
 

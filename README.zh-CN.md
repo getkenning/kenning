@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub 星标"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="版本 0.1.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="版本 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="许可证：MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="使用 Rust 构建"></a>
 </p>
@@ -95,7 +95,7 @@
 
 ### 桌面应用（推荐）
 
-安装包在[发布页面](https://github.com/getkenning/kenning/releases)。0.1.0 是测试版。如需从源码运行：
+安装包在[发布页面](https://github.com/getkenning/kenning/releases)。如需从源码运行：
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -112,7 +112,7 @@ npx tauri dev
 npx tauri build
 ```
 
-这会生成 `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe`（按用户安装，无需管理员权限）和 `target/release/bundle/msi/Kenning_0.1.0_x64_en-US.msi`。两者目前都还没有代码签名，所以首次运行前 Windows SmartScreen 会询问一次。安装程序的图片素材由 `apps/desktop/scripts/make-installer-art.py` 生成。如何发布一个已安装的副本能够自动更新到的版本，见 [docs/releasing.md](docs/releasing.md)。
+这会生成 `target/release/bundle/nsis/Kenning_0.2.0_x64-setup.exe`（按用户安装，无需管理员权限）和 `target/release/bundle/msi/Kenning_0.2.0_x64_en-US.msi`。两者目前都还没有代码签名，所以首次运行前 Windows SmartScreen 会询问一次。安装程序的图片素材由 `apps/desktop/scripts/make-installer-art.py` 生成。如何发布一个已安装的副本能够自动更新到的版本，见 [docs/releasing.md](docs/releasing.md)。
 
 ### CLI
 
@@ -184,7 +184,7 @@ known.addPublicLabels();
 known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 ```
 
-从下一个版本起,每次发布都会发布这些包;在那之前,请从 [bindings/](bindings) 构建。脚本和 AI 智能体可以直接用 `ken`:`ken serve --stdio` 使用 JSON-RPC,`ken mcp` 是一个 MCP 服务器,它的工具只读(智能体无法添加地址,也无法把地址标为可信)。
+这些包尚未发布到各自的仓库；在那之前，请从 [bindings/](bindings) 构建。脚本和 AI 智能体可以直接用 `ken`:`ken serve --stdio` 使用 JSON-RPC,`ken mcp` 是一个 MCP 服务器,它的工具只读(智能体无法添加地址,也无法把地址标为可信)。
 
 ## 网络
 

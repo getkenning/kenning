@@ -2516,7 +2516,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-cli"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anstream",
  "anstyle",
@@ -2532,7 +2532,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "csv",
  "directories",
@@ -2546,7 +2546,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-desktop"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "clipboard-win",
  "jiff",
@@ -2568,7 +2568,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bech32",
  "bs58",
@@ -2582,7 +2582,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-ffi"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "kenning-engine",
  "serde",
@@ -2599,7 +2599,7 @@ source = "git+https://github.com/getkenning/labels?tag=v0.1.0#bdff1752f20aa9ebfd
 
 [[package]]
 name = "kenning-net"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "jiff",
  "kenning-core",
@@ -2611,7 +2611,7 @@ dependencies = [
 
 [[package]]
 name = "kenning-wasm"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "js-sys",
  "kenning-ffi",

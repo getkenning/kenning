@@ -4,7 +4,10 @@ What changed in each version of Kenning, newest first. A version's section
 is also its release notes: the app shows it under "What's new", and when it
 offers an update.
 
-## Unreleased
+## 0.2.0
+
+The installers are not code-signed yet, so Windows SmartScreen asks once
+before the first run.
 
 ### Command line
 
@@ -17,13 +20,14 @@ offers an update.
 
 - The recognition engine as a library for Rust, JavaScript, Python, Kotlin
   (with Android) and Swift, with the same rules and the same answers as the
-  app.
+  app. For now it is built from the repository.
 
 ### Security
 
 - Newer versions of the libraries behind on-chain lookups and updates, which
   fix known flaws in encrypted connections and certificate checks.
-- The updater no longer unpacks archives: Kenning's updates never were any.
+- The updater no longer opens archives. Kenning's updates never came as one,
+  so there is less that could go wrong.
 
 ## 0.1.0
 

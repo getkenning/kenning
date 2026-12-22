@@ -12,7 +12,7 @@ In Xcode, **File › Add Package Dependencies…** and enter
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/getkenning/kenning-swift", from: "0.1.0"),
+    .package(url: "https://github.com/getkenning/kenning-swift", from: "0.2.0"),
 ],
 targets: [
     .target(name: "MyWallet", dependencies: [

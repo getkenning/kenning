@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="Gwiazdki na GitHubie"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Wersja 0.1.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Wersja 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Licencja: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Napisany w Ruście"></a>
 </p>
@@ -95,7 +95,7 @@ Strażnik czyta każde kopiowanie, więc jest wyłączony, dopóki go nie włąc
 
 ### Aplikacja desktopowa (zalecana)
 
-Instalator znajdziesz na [stronie wydań](https://github.com/getkenning/kenning/releases). Wersja 0.1.0 to beta. Aby zamiast tego uruchomić Kenninga ze źródeł:
+Instalator znajdziesz na [stronie wydań](https://github.com/getkenning/kenning/releases). Aby zamiast tego uruchomić Kenninga ze źródeł:
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -112,7 +112,7 @@ Aby zbudować instalatory:
 npx tauri build
 ```
 
-Powstają `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe` (instalacja dla bieżącego użytkownika, bez uprawnień administratora) oraz `target/release/bundle/msi/Kenning_0.1.0_x64_en-US.msi`. Żaden z nich nie jest jeszcze podpisany cyfrowo, więc Windows SmartScreen raz zapyta o zgodę przed uruchomieniem. Grafiki instalatora generuje `apps/desktop/scripts/make-installer-art.py`. Jak opublikować wydanie, do którego zainstalowane kopie mogą się zaktualizować: [docs/releasing.md](docs/releasing.md).
+Powstają `target/release/bundle/nsis/Kenning_0.2.0_x64-setup.exe` (instalacja dla bieżącego użytkownika, bez uprawnień administratora) oraz `target/release/bundle/msi/Kenning_0.2.0_x64_en-US.msi`. Żaden z nich nie jest jeszcze podpisany cyfrowo, więc Windows SmartScreen raz zapyta o zgodę przed uruchomieniem. Grafiki instalatora generuje `apps/desktop/scripts/make-installer-art.py`. Jak opublikować wydanie, do którego zainstalowane kopie mogą się zaktualizować: [docs/releasing.md](docs/releasing.md).
 
 ### CLI
 
@@ -184,7 +184,7 @@ known.addPublicLabels();
 known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 ```
 
-Paczki będą publikowane z każdym wydaniem, począwszy od następnego; do tego czasu zbudujesz je z [bindings/](bindings). Dla skryptów i agentów AI jest sam `ken`: `ken serve --stdio` mówi JSON-RPC, a `ken mcp` to serwer MCP, którego narzędzia tylko czytają (agent nie doda adresu ani nie uzna go za zaufany).
+Paczek nie ma jeszcze w rejestrach; na razie zbudujesz je z [bindings/](bindings). Dla skryptów i agentów AI jest sam `ken`: `ken serve --stdio` mówi JSON-RPC, a `ken mcp` to serwer MCP, którego narzędzia tylko czytają (agent nie doda adresu ani nie uzna go za zaufany).
 
 ## Sieć
 

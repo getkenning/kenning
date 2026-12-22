@@ -14,7 +14,7 @@ workspace = true
 csv = "1.4.0"
 directories = "6.0.0"
 jiff = { version = "0.2.38", features = ["serde"] }
-kenning-engine = { path = "../kenning-engine", version = "0.1.0" }
+kenning-engine = { path = "../kenning-engine", version = "0.2.0" }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.151"
 thiserror = "2.0.21"

@@ -39,7 +39,12 @@ The release workflow signs with them; nothing else can read them.
 1. Raise the version in `Cargo.toml` (workspace), `apps/desktop/package.json`,
    `apps/desktop/src-tauri/tauri.conf.json`, `bindings/wasm/package.json`
    (and its `package-lock.json`, with `npm install` there) and
-   `bindings/kotlin/gradle.properties`.
+   `bindings/kotlin/gradle.properties`. The workspace's crates also ask for
+   each other by version (`kenning-core = { path = …, version = … }` in
+   `crates/*/Cargo.toml` and the desktop app's): raise those too, or cargo
+   finds no match. The version is also in the readmes (the badge, the
+   installers' names) and in the install lines of `bindings/kotlin` and
+   `bindings/swift`.
 2. Move the changes into the new version's `## X.Y.Z` section of
    `CHANGELOG.md`. That section becomes the release notes, in the release
    and in the app.
@@ -117,6 +122,10 @@ Rebuilding with **Run workflow** on the Release workflow rewrites
 afterwards. **Run workflow** on the CLI workflow takes the tag and a
 **dry run** box, which builds and packs everything, keeps it as the run's
 `dry-run` artifact and uploads nothing.
+
+GitHub sometimes has no macOS machine free and cancels the job after 15
+minutes ("The job was not acquired by Runner"). Nothing is wrong with the
+tag: use **Re-run failed jobs** on the run.
 
 When the release is published (not as a pre-release, or a pre-release is
 turned into a release), the workflow runs once more and, if the variable

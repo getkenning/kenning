@@ -13,9 +13,9 @@ over JNA), so it runs offline and gives the same results as the Kenning app.
 
 ```kotlin
 dependencies {
-    implementation("io.github.getkenning:kenning-engine-android:0.1.0")
+    implementation("io.github.getkenning:kenning-engine-android:0.2.0")
     // or, on a server or desktop:
-    implementation("io.github.getkenning:kenning-engine-jvm:0.1.0")
+    implementation("io.github.getkenning:kenning-engine-jvm:0.2.0")
 }
 ```
 

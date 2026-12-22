@@ -29,7 +29,7 @@
 
 <p align="center">
   <a href="https://github.com/getkenning/kenning/stargazers"><img src="https://img.shields.io/github/stars/getkenning/kenning?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=white&color=3A55C9" alt="GitHub stars"></a>
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.1.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Version 0.1.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-0.2.0-3A55C9?style=for-the-badge&labelColor=0d1117" alt="Version 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3A55C9?style=for-the-badge&labelColor=0d1117" alt="License: MIT"></a>
   <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/built_with-Rust-3A55C9?style=for-the-badge&labelColor=0d1117&logo=rust&logoColor=white" alt="Built with Rust"></a>
 </p>
@@ -95,7 +95,7 @@ The guard reads every copy, so it is off until you turn it on (the onboarding of
 
 ### Desktop app (recommended)
 
-The installer is on the [releases page](https://github.com/getkenning/kenning/releases). Version 0.1.0 is a beta. To run Kenning from source instead:
+The installer is on the [releases page](https://github.com/getkenning/kenning/releases). To run Kenning from source instead:
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
@@ -112,7 +112,7 @@ To build the installers:
 npx tauri build
 ```
 
-This produces `target/release/bundle/nsis/Kenning_0.1.0_x64-setup.exe` (per-user, no admin rights needed) and `target/release/bundle/msi/Kenning_0.1.0_x64_en-US.msi`. Neither is code-signed yet, so Windows SmartScreen asks once before running them. Installer artwork comes from `apps/desktop/scripts/make-installer-art.py`. Publishing a release that installed copies can update to: [docs/releasing.md](docs/releasing.md).
+This produces `target/release/bundle/nsis/Kenning_0.2.0_x64-setup.exe` (per-user, no admin rights needed) and `target/release/bundle/msi/Kenning_0.2.0_x64_en-US.msi`. Neither is code-signed yet, so Windows SmartScreen asks once before running them. Installer artwork comes from `apps/desktop/scripts/make-installer-art.py`. Publishing a release that installed copies can update to: [docs/releasing.md](docs/releasing.md).
 
 ### CLI
 
@@ -184,7 +184,7 @@ known.addPublicLabels();
 known.check("0x28c6c0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa1d60").state; // "lookalike"
 ```
 
-The packages are published with each release from the next one on; until then, build them from [bindings/](bindings). For scripts and AI agents there is `ken` itself: `ken serve --stdio` speaks JSON-RPC, and `ken mcp` is an MCP server whose tools only read (an agent cannot add or trust an address).
+The packages are not in their registries yet; until they are, build them from [bindings/](bindings). For scripts and AI agents there is `ken` itself: `ken serve --stdio` speaks JSON-RPC, and `ken mcp` is an MCP server whose tools only read (an agent cannot add or trust an address).
 
 ## Network
 

@@ -113,7 +113,7 @@ export function backend(scenario = "full", window = "main") {
   };
   const book = { name: "personal", writable: true, path: "C:/Users/you/.kenning/book.toml", entries: empty ? [] : entries };
   const overview = {
-    version: "0.1.0", config, paused: false, home: "C:\\Users\\you\\.kenning", book_path: "C:\\Users\\you\\.kenning\\book.toml",
+    version: "0.2.0", config, paused: false, home: "C:\\Users\\you\\.kenning", book_path: "C:\\Users\\you\\.kenning\\book.toml",
     book_count: book.entries.length, shared_books: [], public_label_count: 28, history_count: empty ? 0 : 41, warnings: [],
     hosts: [["eth.blockscout.com", "EVM addresses (Ethereum mainnet)"], ["api.mainnet-beta.solana.com", "Solana addresses"], ["mempool.space", "Bitcoin addresses"], ["api.trongrid.io", "Tron addresses"]],
     evm_choices: [["ethereum", "Ethereum", "https://eth.blockscout.com"], ["base", "Base", "https://mainnet.base.org"], ["arbitrum", "Arbitrum", "https://arb1.arbitrum.io/rpc"], ["optimism", "Optimism", "https://explorer.optimism.io"], ["polygon", "Polygon", "https://polygon-bor-rpc.publicnode.com"], ["bsc", "BNB Chain", "https://bsc-dataseed.bnbchain.org"]],
