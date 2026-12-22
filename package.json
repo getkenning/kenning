@@ -9,7 +9,7 @@
     "check": "npm run check:rust && npm run check:ui",
     "check:rust": "cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace --all-targets && cargo test --workspace --doc",
     "check:ui": "npm --prefix apps/desktop run build && node apps/desktop/scripts/check-contrast.mjs",
-    "deny": "cargo deny --manifest-path crates/kenning-core/Cargo.toml check"
+    "deny": "cargo deny --manifest-path crates/kenning-core/Cargo.toml check && cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml check advisories"
   },
   "devDependencies": {
     "lefthook": "2.2.2"

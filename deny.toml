@@ -6,8 +6,8 @@
 #
 #   cargo deny --manifest-path crates/kenning-core/Cargo.toml check
 #
-# (The desktop app has its own deny file once it exists; a webview runtime
-# legitimately depends on HTTP types.)
+# The desktop app legitimately depends on HTTP and TLS crates, so it has a
+# file of its own, apps/desktop/src-tauri/deny.toml, for known flaws only.
 
 [graph]
 all-features = true
@@ -62,5 +62,5 @@ ignore = []
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
-# The public labels (crates/kenning-core/Cargo.toml).
+# The public labels (crates/kenning-engine/Cargo.toml).
 allow-git = ["https://github.com/getkenning/labels"]

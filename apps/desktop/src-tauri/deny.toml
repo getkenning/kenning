@@ -1,0 +1,12 @@
+# cargo-deny configuration for the desktop app: known flaws in what it ships
+# (TLS, the webview runtime, the updater). What the engine and the core may
+# depend on is in the root deny.toml.
+#
+#   cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml check advisories
+
+[graph]
+# The app ships for Windows only; its Linux and macOS crates are never built.
+targets = ["x86_64-pc-windows-msvc"]
+
+[advisories]
+ignore = []

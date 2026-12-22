@@ -57,6 +57,7 @@ cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --all-targets
 cargo test --workspace --doc
 cargo deny --manifest-path crates/kenning-core/Cargo.toml check
+cargo deny --manifest-path apps/desktop/src-tauri/Cargo.toml check advisories
 cd apps/desktop && npm run build && node scripts/check-contrast.mjs
 ```
 
