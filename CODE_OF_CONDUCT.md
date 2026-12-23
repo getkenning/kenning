@@ -27,7 +27,7 @@ anywhere you represent the project.
 
 ## Reporting
 
-Contact the maintainer privately through [@PTK030's GitHub profile](https://github.com/PTK030).
+Contact the maintainer privately through [@ptakkakh's GitHub profile](https://github.com/ptakkakh).
 Reports are read in confidence, and the person reporting is protected from
 retaliation.
 
