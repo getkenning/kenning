@@ -95,7 +95,7 @@
 
 ### 桌面应用（推荐）
 
-安装包在[发布页面](https://github.com/getkenning/kenning/releases)。如需从源码运行：
+安装包在[发布页面](https://github.com/getkenning/kenning/releases)。它还没有代码签名，所以首次运行前 Windows 会询问；如何校验文件见[代码签名政策](docs/code-signing.md)。如需从源码运行：
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning

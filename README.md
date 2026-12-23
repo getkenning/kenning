@@ -95,7 +95,7 @@ The guard reads every copy, so it is off until you turn it on (the onboarding of
 
 ### Desktop app (recommended)
 
-The installer is on the [releases page](https://github.com/getkenning/kenning/releases). To run Kenning from source instead:
+The installer is on the [releases page](https://github.com/getkenning/kenning/releases). It is not code-signed yet, so Windows asks before its first run; the [code signing policy](docs/code-signing.md) says how to check the file. To run Kenning from source instead:
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning

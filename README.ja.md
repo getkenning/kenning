@@ -95,7 +95,7 @@
 
 ### デスクトップアプリ（推奨）
 
-インストーラーは[リリースページ](https://github.com/getkenning/kenning/releases)にあります。ソースから実行する場合は次のとおりです。
+インストーラーは[リリースページ](https://github.com/getkenning/kenning/releases)にあります。まだコード署名されていないため、初回起動前に Windows の確認が表示されます。ファイルの検証方法は[コード署名ポリシー](docs/code-signing.md)をご覧ください。ソースから実行する場合は次のとおりです。
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning

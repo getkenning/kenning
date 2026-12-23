@@ -95,7 +95,7 @@ Strażnik czyta każde kopiowanie, więc jest wyłączony, dopóki go nie włąc
 
 ### Aplikacja desktopowa (zalecana)
 
-Instalator znajdziesz na [stronie wydań](https://github.com/getkenning/kenning/releases). Aby zamiast tego uruchomić Kenninga ze źródeł:
+Instalator znajdziesz na [stronie wydań](https://github.com/getkenning/kenning/releases). Nie jest jeszcze podpisany, więc Windows zapyta przed pierwszym uruchomieniem; jak sprawdzić plik, mówi [polityka podpisywania](docs/code-signing.md). Aby zamiast tego uruchomić Kenninga ze źródeł:
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning

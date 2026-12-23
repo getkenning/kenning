@@ -95,7 +95,7 @@
 
 ### 데스크톱 앱 (권장)
 
-설치 파일은 [릴리스 페이지](https://github.com/getkenning/kenning/releases)에 있습니다. 소스에서 실행하려면 다음과 같이 하세요.
+설치 파일은 [릴리스 페이지](https://github.com/getkenning/kenning/releases)에 있습니다. 아직 코드 서명이 없어 처음 실행하기 전에 Windows가 확인을 요청합니다. 파일을 확인하는 방법은 [코드 서명 정책](docs/code-signing.md)에 있습니다. 소스에서 실행하려면 다음과 같이 하세요.
 
 ```bash
 git clone --recurse-submodules https://github.com/getkenning/kenning
